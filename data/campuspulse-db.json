@@ -1,0 +1,2705 @@
+{
+  "version": 1,
+  "seededAt": "2026-12-21T06:17:33.895Z",
+  "isDemoData": true,
+  "deliveryConfig": {
+    "baseDispatchFee": 22,
+    "perKmRate": 6,
+    "perOrderHandlingFee": 4,
+    "clusterDiscountFactor": 0.18,
+    "riderBatchCapacity": 5,
+    "platformFeePerOrder": 5,
+    "minCoordinatedFeePerStudent": 6
+  },
+  "campuses": [
+    {
+      "id": "iit-madras",
+      "name": "IIT Madras",
+      "shortName": "IITM",
+      "location": "Chennai, Tamil Nadu",
+      "studentCount": 12000,
+      "timezone": "Asia/Kolkata",
+      "occasionNote": "Quiz Week",
+      "clusters": [
+        {
+          "id": "iitm-ganga",
+          "campusId": "iit-madras",
+          "name": "Ganga Hostel",
+          "zone": "Hostel Zone A",
+          "distanceFromGateKm": 0.9,
+          "studentCapacity": 1100,
+          "mapX": 28,
+          "mapY": 32
+        },
+        {
+          "id": "iitm-sarayu",
+          "campusId": "iit-madras",
+          "name": "Sarayu Hostel",
+          "zone": "Hostel Zone A",
+          "distanceFromGateKm": 1.1,
+          "studentCapacity": 800,
+          "mapX": 46,
+          "mapY": 26
+        },
+        {
+          "id": "iitm-cauvery",
+          "campusId": "iit-madras",
+          "name": "Cauvery Hostel",
+          "zone": "Hostel Zone B",
+          "distanceFromGateKm": 1.3,
+          "studentCapacity": 950,
+          "mapX": 68,
+          "mapY": 42
+        },
+        {
+          "id": "iitm-yamuna",
+          "campusId": "iit-madras",
+          "name": "Yamuna Hostel",
+          "zone": "Hostel Zone B",
+          "distanceFromGateKm": 1,
+          "studentCapacity": 700,
+          "mapX": 55,
+          "mapY": 66
+        },
+        {
+          "id": "iitm-velachery-pg",
+          "campusId": "iit-madras",
+          "name": "PG - Velachery Gate",
+          "zone": "Off-Campus PG",
+          "distanceFromGateKm": 0.4,
+          "studentCapacity": 600,
+          "mapX": 22,
+          "mapY": 74
+        }
+      ]
+    },
+    {
+      "id": "srm-chennai",
+      "name": "SRM Institute of Science and Technology",
+      "shortName": "SRM",
+      "location": "Chennai, Tamil Nadu",
+      "studentCount": 25000,
+      "timezone": "Asia/Kolkata",
+      "occasionNote": "Tech Fest Prep",
+      "clusters": [
+        {
+          "id": "srm-nelson",
+          "campusId": "srm-chennai",
+          "name": "Nelson Mandela Hostel",
+          "zone": "Main Hostels",
+          "distanceFromGateKm": 0.8,
+          "studentCapacity": 2200,
+          "mapX": 30,
+          "mapY": 38
+        },
+        {
+          "id": "srm-kaari",
+          "campusId": "srm-chennai",
+          "name": "Kaari Hostel",
+          "zone": "Main Hostels",
+          "distanceFromGateKm": 1,
+          "studentCapacity": 1800,
+          "mapX": 58,
+          "mapY": 30
+        },
+        {
+          "id": "srm-m-block",
+          "campusId": "srm-chennai",
+          "name": "M-Block Hostel",
+          "zone": "South Wing",
+          "distanceFromGateKm": 1.2,
+          "studentCapacity": 1500,
+          "mapX": 66,
+          "mapY": 68
+        },
+        {
+          "id": "srm-potheri-pg",
+          "campusId": "srm-chennai",
+          "name": "PG - Potheri",
+          "zone": "Off-Campus PG",
+          "distanceFromGateKm": 0.5,
+          "studentCapacity": 900,
+          "mapX": 26,
+          "mapY": 72
+        }
+      ]
+    },
+    {
+      "id": "vit-vellore",
+      "name": "Vellore Institute of Technology",
+      "shortName": "VIT",
+      "location": "Vellore, Tamil Nadu",
+      "studentCount": 30000,
+      "timezone": "Asia/Kolkata",
+      "clusters": [
+        {
+          "id": "vit-q-block",
+          "campusId": "vit-vellore",
+          "name": "Men's Q-Block",
+          "zone": "Hostel Avenue",
+          "distanceFromGateKm": 1.1,
+          "studentCapacity": 2400,
+          "mapX": 34,
+          "mapY": 34
+        },
+        {
+          "id": "vit-lh-b",
+          "campusId": "vit-vellore",
+          "name": "Ladies' B-Block",
+          "zone": "Central Campus",
+          "distanceFromGateKm": 0.9,
+          "studentCapacity": 1900,
+          "mapX": 60,
+          "mapY": 44
+        },
+        {
+          "id": "vit-katpadi-pg",
+          "campusId": "vit-vellore",
+          "name": "PG - Katpadi",
+          "zone": "Off-Campus PG",
+          "distanceFromGateKm": 0.6,
+          "studentCapacity": 800,
+          "mapX": 28,
+          "mapY": 70
+        }
+      ]
+    },
+    {
+      "id": "amrita-chennai",
+      "name": "Amrita Vishwa Vidyapeetham, Chennai",
+      "shortName": "Amrita",
+      "location": "Vengal, Chennai, Tamil Nadu",
+      "studentCount": 4500,
+      "timezone": "Asia/Kolkata",
+      "occasionNote": "Lab Week",
+      "clusters": [
+        {
+          "id": "amrita-gargi",
+          "campusId": "amrita-chennai",
+          "name": "Gargi Bhawan",
+          "zone": "Girls Hostel",
+          "distanceFromGateKm": 0.6,
+          "studentCapacity": 900,
+          "mapX": 32,
+          "mapY": 36
+        },
+        {
+          "id": "amrita-kashyap",
+          "campusId": "amrita-chennai",
+          "name": "Kashyap Bhawan",
+          "zone": "Boys Hostel",
+          "distanceFromGateKm": 0.8,
+          "studentCapacity": 1100,
+          "mapX": 62,
+          "mapY": 32
+        },
+        {
+          "id": "amrita-vengal-pg",
+          "campusId": "amrita-chennai",
+          "name": "PG - Vengal Gate",
+          "zone": "Off-Campus PG",
+          "distanceFromGateKm": 0.4,
+          "studentCapacity": 400,
+          "mapX": 46,
+          "mapY": 70
+        }
+      ]
+    }
+  ],
+  "restaurants": [
+    {
+      "id": "biryani-bliss",
+      "name": "Biryani Bliss",
+      "campusIds": [
+        "iit-madras",
+        "srm-chennai",
+        "vit-vellore",
+        "amrita-chennai"
+      ],
+      "image": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&h=300&fit=crop",
+      "cuisines": [
+        "Biryani",
+        "North Indian",
+        "Mughlai"
+      ],
+      "rating": 4.5,
+      "reviewCount": 2340,
+      "avgPrepMinutes": 22,
+      "distanceToCampusKm": {
+        "iit-madras": 2.4,
+        "srm-chennai": 2.9,
+        "vit-vellore": 3.1,
+        "amrita-chennai": 3.3
+      },
+      "baseDeliveryFee": 29,
+      "perKmRate": 6,
+      "minOrder": 149,
+      "maxBatchCapacity": 6,
+      "isOpen": true,
+      "tags": [
+        "Best Seller",
+        "Group Friendly"
+      ],
+      "location": "Velachery Main Rd",
+      "dataSource": "demo"
+    },
+    {
+      "id": "spice-route",
+      "name": "Spice Route",
+      "campusIds": [
+        "iit-madras",
+        "srm-chennai"
+      ],
+      "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&h=300&fit=crop",
+      "cuisines": [
+        "North Indian",
+        "Chinese",
+        "Mughlai"
+      ],
+      "rating": 4.3,
+      "reviewCount": 1890,
+      "avgPrepMinutes": 25,
+      "distanceToCampusKm": {
+        "iit-madras": 3.2,
+        "srm-chennai": 2.6
+      },
+      "baseDeliveryFee": 34,
+      "perKmRate": 6,
+      "minOrder": 199,
+      "maxBatchCapacity": 5,
+      "isOpen": true,
+      "tags": [
+        "Late Night",
+        "Batch Orders"
+      ],
+      "location": "Adyar Junction",
+      "dataSource": "demo"
+    },
+    {
+      "id": "south-spice",
+      "name": "South Spice",
+      "campusIds": [
+        "iit-madras",
+        "srm-chennai",
+        "vit-vellore",
+        "amrita-chennai"
+      ],
+      "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop",
+      "cuisines": [
+        "South Indian",
+        "Tiffin"
+      ],
+      "rating": 4.4,
+      "reviewCount": 3120,
+      "avgPrepMinutes": 16,
+      "distanceToCampusKm": {
+        "iit-madras": 1.5,
+        "srm-chennai": 1.8,
+        "vit-vellore": 2,
+        "amrita-chennai": 2.2
+      },
+      "baseDeliveryFee": 19,
+      "perKmRate": 5,
+      "minOrder": 99,
+      "maxBatchCapacity": 8,
+      "isOpen": true,
+      "tags": [
+        "Pure Veg",
+        "Quick Prep"
+      ],
+      "location": "Taramani Link Rd",
+      "dataSource": "demo"
+    },
+    {
+      "id": "wok-this-way",
+      "name": "Wok This Way",
+      "campusIds": [
+        "iit-madras",
+        "srm-chennai",
+        "vit-vellore",
+        "amrita-chennai"
+      ],
+      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
+      "cuisines": [
+        "Chinese",
+        "Thai",
+        "Asian"
+      ],
+      "rating": 4.1,
+      "reviewCount": 1560,
+      "avgPrepMinutes": 20,
+      "distanceToCampusKm": {
+        "iit-madras": 2.6,
+        "srm-chennai": 2.2,
+        "vit-vellore": 2.8,
+        "amrita-chennai": 2.7
+      },
+      "baseDeliveryFee": 28,
+      "perKmRate": 6,
+      "minOrder": 149,
+      "maxBatchCapacity": 6,
+      "isOpen": true,
+      "tags": [
+        "Spicy Options",
+        "Quick Prep"
+      ],
+      "location": "Velachery Market",
+      "dataSource": "demo"
+    },
+    {
+      "id": "momo-magic",
+      "name": "Momo Magic",
+      "campusIds": [
+        "iit-madras",
+        "srm-chennai"
+      ],
+      "image": "https://images.unsplash.com/photo-1560336136-c131b0d9d0e5?w=400&h=300&fit=crop",
+      "cuisines": [
+        "Chinese",
+        "Tibetan",
+        "Street Food"
+      ],
+      "rating": 4.4,
+      "reviewCount": 1650,
+      "avgPrepMinutes": 15,
+      "distanceToCampusKm": {
+        "iit-madras": 1.9,
+        "srm-chennai": 2.3
+      },
+      "baseDeliveryFee": 20,
+      "perKmRate": 5,
+      "minOrder": 99,
+      "maxBatchCapacity": 8,
+      "isOpen": true,
+      "tags": [
+        "Steamed & Fried",
+        "Late Night"
+      ],
+      "location": "Velachery West",
+      "dataSource": "demo"
+    },
+    {
+      "id": "street-eats",
+      "name": "Street Eats",
+      "campusIds": [
+        "iit-madras",
+        "srm-chennai",
+        "vit-vellore",
+        "amrita-chennai"
+      ],
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop",
+      "cuisines": [
+        "Street Food",
+        "North Indian",
+        "Fast Food",
+        "Beverages"
+      ],
+      "rating": 4.2,
+      "reviewCount": 2890,
+      "avgPrepMinutes": 14,
+      "distanceToCampusKm": {
+        "iit-madras": 1.1,
+        "srm-chennai": 1.4,
+        "vit-vellore": 1.7,
+        "amrita-chennai": 1.8
+      },
+      "baseDeliveryFee": 16,
+      "perKmRate": 5,
+      "minOrder": 79,
+      "maxBatchCapacity": 8,
+      "isOpen": true,
+      "tags": [
+        "Budget Friendly",
+        "Campus Gate"
+      ],
+      "location": "Main Campus Gate",
+      "dataSource": "demo"
+    },
+    {
+      "id": "healthy-bowl",
+      "name": "Healthy Bowl",
+      "campusIds": [
+        "iit-madras",
+        "vit-vellore"
+      ],
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop",
+      "cuisines": [
+        "Healthy",
+        "Salads",
+        "Continental"
+      ],
+      "rating": 4.3,
+      "reviewCount": 870,
+      "avgPrepMinutes": 20,
+      "distanceToCampusKm": {
+        "iit-madras": 2.8,
+        "vit-vellore": 3.4
+      },
+      "baseDeliveryFee": 32,
+      "perKmRate": 6,
+      "minOrder": 199,
+      "maxBatchCapacity": 5,
+      "isOpen": true,
+      "tags": [
+        "High Protein",
+        "Vegan Friendly"
+      ],
+      "location": "Taramani Tech Park",
+      "dataSource": "demo"
+    },
+    {
+      "id": "pasta-paradise",
+      "name": "Pasta Paradise",
+      "campusIds": [
+        "iit-madras",
+        "srm-chennai"
+      ],
+      "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=400&h=300&fit=crop",
+      "cuisines": [
+        "Italian",
+        "Continental",
+        "Desserts"
+      ],
+      "rating": 4.2,
+      "reviewCount": 980,
+      "avgPrepMinutes": 28,
+      "distanceToCampusKm": {
+        "iit-madras": 3.8,
+        "srm-chennai": 3.5
+      },
+      "baseDeliveryFee": 38,
+      "perKmRate": 7,
+      "minOrder": 249,
+      "maxBatchCapacity": 4,
+      "isOpen": true,
+      "tags": [
+        "Student Discount",
+        "Comfort Food"
+      ],
+      "location": "OMR Road",
+      "dataSource": "demo"
+    }
+  ],
+  "menuItems": [
+    {
+      "id": "bb-chicken-biryani",
+      "restaurantId": "biryani-bliss",
+      "name": "Chicken Dum Biryani",
+      "description": "Aromatic basmati rice layered with tender chicken, saffron, and aromatic spices. Served with raita and salan.",
+      "price": 249,
+      "originalPrice": 299,
+      "image": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&h=300&fit=crop",
+      "cuisine": "Biryani",
+      "spiceLevel": "Medium",
+      "dietary": [
+        "Halal"
+      ],
+      "isVeg": false,
+      "isPopular": true,
+      "tags": [
+        "Best Seller",
+        "Signature Dish"
+      ]
+    },
+    {
+      "id": "bb-veg-biryani",
+      "restaurantId": "biryani-bliss",
+      "name": "Vegetable Dum Biryani",
+      "description": "Fragrant basmati rice with seasonal vegetables, paneer, and aromatic whole spices. Served with raita.",
+      "price": 199,
+      "originalPrice": 239,
+      "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400&h=300&fit=crop",
+      "cuisine": "Biryani",
+      "spiceLevel": "Mild",
+      "dietary": [
+        "Vegetarian"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "tags": [
+        "Pure Veg",
+        "Student Favorite"
+      ]
+    },
+    {
+      "id": "bb-chicken-65",
+      "restaurantId": "biryani-bliss",
+      "name": "Chicken 65",
+      "description": "Crispy fried chicken tossed in spicy yogurt marinade with curry leaves and green chilies.",
+      "price": 179,
+      "image": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&h=300&fit=crop",
+      "cuisine": "North Indian",
+      "spiceLevel": "Hot",
+      "dietary": [
+        "Halal"
+      ],
+      "isVeg": false,
+      "isPopular": true,
+      "tags": [
+        "Appetizer",
+        "Spicy"
+      ]
+    },
+    {
+      "id": "sr-butter-chicken",
+      "restaurantId": "spice-route",
+      "name": "Butter Chicken",
+      "description": "Tender chicken in rich tomato-based gravy with butter, cream, and aromatic spices. Best with naan.",
+      "price": 279,
+      "image": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&h=300&fit=crop",
+      "cuisine": "North Indian",
+      "spiceLevel": "Mild",
+      "dietary": [
+        "Halal"
+      ],
+      "isVeg": false,
+      "isPopular": true,
+      "tags": [
+        "Creamy",
+        "Classic"
+      ]
+    },
+    {
+      "id": "sr-paneer-tikka",
+      "restaurantId": "spice-route",
+      "name": "Paneer Tikka Masala",
+      "description": "Grilled paneer cubes in spiced tomato-onion gravy with bell peppers and onions.",
+      "price": 229,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&h=300&fit=crop",
+      "cuisine": "North Indian",
+      "spiceLevel": "Medium",
+      "dietary": [
+        "Vegetarian"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "tags": [
+        "Vegetarian",
+        "Protein Rich"
+      ]
+    },
+    {
+      "id": "sr-hakka-noodles",
+      "restaurantId": "spice-route",
+      "name": "Chicken Hakka Noodles",
+      "description": "Stir-fried noodles with chicken, vegetables, and Indo-Chinese sauces.",
+      "price": 189,
+      "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=300&fit=crop",
+      "cuisine": "Chinese",
+      "spiceLevel": "Medium",
+      "dietary": [
+        "Halal"
+      ],
+      "isVeg": false,
+      "isPopular": false,
+      "tags": [
+        "Indo-Chinese",
+        "Quick Meal"
+      ]
+    },
+    {
+      "id": "ss-masala-dosa",
+      "restaurantId": "south-spice",
+      "name": "Masala Dosa",
+      "description": "Crispy fermented rice crepe stuffed with spiced potato filling. Served with sambar and chutneys.",
+      "price": 89,
+      "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400&h=300&fit=crop",
+      "cuisine": "South Indian",
+      "spiceLevel": "Mild",
+      "dietary": [
+        "Vegetarian",
+        "Vegan"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "tags": [
+        "Breakfast",
+        "Classic",
+        "Vegan"
+      ]
+    },
+    {
+      "id": "ss-idli-sambar",
+      "restaurantId": "south-spice",
+      "name": "Idli Sambar (4 pcs)",
+      "description": "Steamed rice cakes served with lentil sambar and coconut chutney.",
+      "price": 69,
+      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
+      "cuisine": "South Indian",
+      "spiceLevel": "Mild",
+      "dietary": [
+        "Vegetarian",
+        "Vegan",
+        "Gluten-Free"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "tags": [
+        "Healthy",
+        "Light",
+        "Breakfast"
+      ]
+    },
+    {
+      "id": "ss-uttapam",
+      "restaurantId": "south-spice",
+      "name": "Onion Tomato Uttapam",
+      "description": "Thick savory pancake topped with onions, tomatoes, and green chilies. Served with chutneys.",
+      "price": 99,
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop",
+      "cuisine": "South Indian",
+      "spiceLevel": "Mild",
+      "dietary": [
+        "Vegetarian",
+        "Vegan"
+      ],
+      "isVeg": true,
+      "isPopular": false,
+      "tags": [
+        "Filling",
+        "Breakfast/Lunch"
+      ]
+    },
+    {
+      "id": "pp-carbonara",
+      "restaurantId": "pasta-paradise",
+      "name": "Chicken Carbonara",
+      "description": "Creamy pasta with chicken, bacon, egg yolk sauce, and parmesan cheese.",
+      "price": 299,
+      "image": "https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?w=400&h=300&fit=crop",
+      "cuisine": "Italian",
+      "spiceLevel": "Mild",
+      "dietary": [
+        "None"
+      ],
+      "isVeg": false,
+      "isPopular": true,
+      "tags": [
+        "Creamy",
+        "Student Discount 15%"
+      ]
+    },
+    {
+      "id": "pp-arrabiata",
+      "restaurantId": "pasta-paradise",
+      "name": "Penne Arrabiata",
+      "description": "Pasta in spicy tomato sauce with garlic, red chilies, and fresh basil.",
+      "price": 229,
+      "image": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=400&h=300&fit=crop",
+      "cuisine": "Italian",
+      "spiceLevel": "Hot",
+      "dietary": [
+        "Vegetarian",
+        "Vegan"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "tags": [
+        "Spicy",
+        "Vegan Option"
+      ]
+    },
+    {
+      "id": "pp-margherita",
+      "restaurantId": "pasta-paradise",
+      "name": "Margherita Pizza (Personal)",
+      "description": "Classic pizza with tomato sauce, fresh mozzarella, basil, and olive oil.",
+      "price": 279,
+      "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d0c2?w=400&h=300&fit=crop",
+      "cuisine": "Italian",
+      "spiceLevel": "Mild",
+      "dietary": [
+        "Vegetarian"
+      ],
+      "isVeg": true,
+      "isPopular": false,
+      "tags": [
+        "Classic",
+        "Customizable"
+      ]
+    },
+    {
+      "id": "wtw-kung-pao",
+      "restaurantId": "wok-this-way",
+      "name": "Kung Pao Chicken",
+      "description": "Stir-fried chicken with peanuts, vegetables, and spicy Sichuan peppercorn sauce.",
+      "price": 219,
+      "image": "https://images.unsplash.com/photo-1525755662778-989d0524087e?w=400&h=300&fit=crop",
+      "cuisine": "Chinese",
+      "spiceLevel": "Hot",
+      "dietary": [
+        "Halal"
+      ],
+      "isVeg": false,
+      "isPopular": true,
+      "tags": [
+        "Spicy",
+        "Sichuan Style"
+      ]
+    },
+    {
+      "id": "wtw-schezwan-fried-rice",
+      "restaurantId": "wok-this-way",
+      "name": "Schezwan Fried Rice (Veg/Chicken)",
+      "description": "Wok-tossed rice with vegetables, spicy schezwan sauce, and your choice of protein.",
+      "price": 179,
+      "originalPrice": 199,
+      "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=300&fit=crop",
+      "cuisine": "Chinese",
+      "spiceLevel": "Hot",
+      "dietary": [
+        "Vegetarian",
+        "Halal"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "tags": [
+        "Spicy",
+        "Combo Available"
+      ]
+    },
+    {
+      "id": "wtw-chilli-paneer",
+      "restaurantId": "wok-this-way",
+      "name": "Chilli Paneer (Dry/Gravy)",
+      "description": "Crispy paneer tossed with bell peppers, onions, and Indo-Chinese sauces.",
+      "price": 199,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&h=300&fit=crop",
+      "cuisine": "Chinese",
+      "spiceLevel": "Medium",
+      "dietary": [
+        "Vegetarian"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "tags": [
+        "Indo-Chinese",
+        "Vegetarian"
+      ]
+    },
+    {
+      "id": "bb-classic-burger",
+      "restaurantId": "burger-barn",
+      "name": "Classic Chicken Burger",
+      "description": "Grilled chicken patty with lettuce, tomato, cheese, and signature sauce in brioche bun.",
+      "price": 159,
+      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop",
+      "cuisine": "Fast Food",
+      "spiceLevel": "Mild",
+      "dietary": [
+        "Halal"
+      ],
+      "isVeg": false,
+      "isPopular": true,
+      "tags": [
+        "Best Seller",
+        "Meal Combo +₹50"
+      ]
+    },
+    {
+      "id": "bb-veggie-burger",
+      "restaurantId": "burger-barn",
+      "name": "Veggie Delight Burger",
+      "description": "Plant-based patty with avocado, lettuce, tomato, and vegan mayo in whole wheat bun.",
+      "price": 149,
+      "image": "https://images.unsplash.com/photo-1520072959219-c595dc870360?w=400&h=300&fit=crop",
+      "cuisine": "Fast Food",
+      "spiceLevel": "Mild",
+      "dietary": [
+        "Vegetarian",
+        "Vegan"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "tags": [
+        "Vegan",
+        "Healthy Option"
+      ]
+    },
+    {
+      "id": "bb-loaded-fries",
+      "restaurantId": "burger-barn",
+      "name": "Loaded Cheese Fries",
+      "description": "Crispy fries topped with cheese sauce, jalapeños, bacon bits, and ranch.",
+      "price": 129,
+      "image": "https://images.unsplash.com/photo-1585109649139-366815a0d713?w=400&h=300&fit=crop",
+      "cuisine": "Fast Food",
+      "spiceLevel": "Medium",
+      "dietary": [
+        "Vegetarian"
+      ],
+      "isVeg": true,
+      "isPopular": false,
+      "tags": [
+        "Sharing",
+        "Late Night"
+      ]
+    },
+    {
+      "id": "hb-protein-bowl",
+      "restaurantId": "healthy-bowl",
+      "name": "High Protein Chicken Bowl",
+      "description": "Grilled chicken, quinoa, roasted vegetables, avocado, and tahini dressing. 45g protein.",
+      "price": 329,
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop",
+      "cuisine": "Healthy",
+      "spiceLevel": "Mild",
+      "dietary": [
+        "Gluten-Free",
+        "Keto",
+        "Halal"
+      ],
+      "isVeg": false,
+      "isPopular": true,
+      "tags": [
+        "High Protein",
+        "Macro Counted",
+        "Gym Favorite"
+      ]
+    },
+    {
+      "id": "hb-buddha-bowl",
+      "restaurantId": "healthy-bowl",
+      "name": "Buddha Bowl (Vegan)",
+      "description": "Chickpeas, quinoa, roasted sweet potato, kale, tahini, and seeds. 18g protein.",
+      "price": 279,
+      "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop",
+      "cuisine": "Healthy",
+      "spiceLevel": "Mild",
+      "dietary": [
+        "Vegetarian",
+        "Vegan",
+        "Gluten-Free"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "tags": [
+        "Vegan",
+        "Nutrient Dense",
+        "Filling"
+      ]
+    },
+    {
+      "id": "hb-smoothie-bowl",
+      "restaurantId": "healthy-bowl",
+      "name": "Acai Berry Smoothie Bowl",
+      "description": "Blended acai, banana, berries topped with granola, coconut, chia seeds, and fresh fruit.",
+      "price": 249,
+      "image": "https://images.unsplash.com/photo-1577734497073-8b713c1e0e3b?w=400&h=300&fit=crop",
+      "cuisine": "Healthy",
+      "spiceLevel": "Mild",
+      "dietary": [
+        "Vegetarian",
+        "Vegan",
+        "Gluten-Free"
+      ],
+      "isVeg": true,
+      "isPopular": false,
+      "tags": [
+        "Antioxidants",
+        "Breakfast",
+        "Refreshing"
+      ]
+    },
+    {
+      "id": "se-chaat-platter",
+      "restaurantId": "street-eats",
+      "name": "Chaat Platter (Sampler)",
+      "description": "Panipuri, Dahi Puri, Sev Puri, and Bhel Puri - the ultimate street food experience.",
+      "price": 149,
+      "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop",
+      "cuisine": "Street Food",
+      "spiceLevel": "Medium",
+      "dietary": [
+        "Vegetarian"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "tags": [
+        "Variety",
+        "Shareable",
+        "Student Budget"
+      ]
+    },
+    {
+      "id": "se-vada-pav",
+      "restaurantId": "street-eats",
+      "name": "Vada Pav (2 pcs)",
+      "description": "Mumbai-style spicy potato fritter in pav with chutneys and fried green chili.",
+      "price": 59,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop",
+      "cuisine": "Street Food",
+      "spiceLevel": "Hot",
+      "dietary": [
+        "Vegetarian",
+        "Vegan"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "tags": [
+        "Iconic",
+        "Budget",
+        "Quick Bite"
+      ]
+    },
+    {
+      "id": "se-chicken-roll",
+      "restaurantId": "street-eats",
+      "name": "Chicken Tikka Roll",
+      "description": "Grilled chicken tikka wrapped in roomali roti with onions, mint chutney, and spices.",
+      "price": 99,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop",
+      "cuisine": "Street Food",
+      "spiceLevel": "Medium",
+      "dietary": [
+        "Halal"
+      ],
+      "isVeg": false,
+      "isPopular": true,
+      "tags": [
+        "Portable",
+        "Protein Rich",
+        "Late Night"
+      ]
+    },
+    {
+      "id": "mm-steamed-momos",
+      "restaurantId": "momo-magic",
+      "name": "Steamed Chicken Momos (8 pcs)",
+      "description": "Tibetan-style steamed dumplings with juicy chicken filling. Served with spicy red chutney.",
+      "price": 139,
+      "image": "https://images.unsplash.com/photo-1560336136-c131b0d9d0e5?w=400&h=300&fit=crop",
+      "cuisine": "Chinese",
+      "spiceLevel": "Medium",
+      "dietary": [
+        "Halal"
+      ],
+      "isVeg": false,
+      "isPopular": true,
+      "tags": [
+        "Steamed",
+        "Authentic",
+        "Best with Chutney"
+      ]
+    },
+    {
+      "id": "mm-veg-momos",
+      "restaurantId": "momo-magic",
+      "name": "Steamed Veg Momos (8 pcs)",
+      "description": "Steamed dumplings with cabbage, carrot, paneer, and aromatic spices.",
+      "price": 119,
+      "image": "https://images.unsplash.com/photo-1560336136-c131b0d9d0e5?w=400&h=300&fit=crop",
+      "cuisine": "Chinese",
+      "spiceLevel": "Mild",
+      "dietary": [
+        "Vegetarian"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "tags": [
+        "Vegetarian",
+        "Light",
+        "Student Favorite"
+      ]
+    },
+    {
+      "id": "mm-fried-momos",
+      "restaurantId": "momo-magic",
+      "name": "Fried Chicken Momos (8 pcs)",
+      "description": "Crispy fried dumplings with chicken filling. Extra crunch with the same great taste.",
+      "price": 149,
+      "image": "https://images.unsplash.com/photo-1560336136-c131b0d9d0e5?w=400&h=300&fit=crop",
+      "cuisine": "Chinese",
+      "spiceLevel": "Medium",
+      "dietary": [
+        "Halal"
+      ],
+      "isVeg": false,
+      "isPopular": false,
+      "tags": [
+        "Crispy",
+        "Fried Version"
+      ]
+    },
+    {
+      "id": "rr-paneer-roll",
+      "restaurantId": "rolls-republic",
+      "name": "Paneer Tikka Kathi Roll",
+      "description": "Grilled paneer tikka with onions, mint chutney, and spices wrapped in paratha.",
+      "price": 109,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop",
+      "cuisine": "North Indian",
+      "spiceLevel": "Medium",
+      "dietary": [
+        "Vegetarian"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "tags": [
+        "Kathi Roll",
+        "Vegetarian",
+        "Filling"
+      ]
+    },
+    {
+      "id": "rr-chicken-roll",
+      "restaurantId": "rolls-republic",
+      "name": "Chicken Seekh Roll",
+      "description": "Juicy chicken seekh kebab with roomali roti, onions, and green chutney.",
+      "price": 129,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop",
+      "cuisine": "North Indian",
+      "spiceLevel": "Medium",
+      "dietary": [
+        "Halal"
+      ],
+      "isVeg": false,
+      "isPopular": true,
+      "tags": [
+        "Seekh Kebab",
+        "Protein Rich",
+        "Popular"
+      ]
+    },
+    {
+      "id": "rr-egg-roll",
+      "restaurantId": "rolls-republic",
+      "name": "Double Egg Roll",
+      "description": "Double egg omelette with onions, chilies, and sauces wrapped in flaky paratha.",
+      "price": 79,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop",
+      "cuisine": "North Indian",
+      "spiceLevel": "Mild",
+      "dietary": [
+        "Vegetarian"
+      ],
+      "isVeg": true,
+      "isPopular": true,
+      "tags": [
+        "Budget",
+        "Breakfast",
+        "Quick"
+      ]
+    }
+  ],
+  "students": [
+    {
+      "id": "st-rahul",
+      "name": "Rahul Kumar",
+      "email": "rahul@iitm.demo",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-ganga",
+      "preferences": {
+        "budgetRange": [
+          120,
+          260
+        ],
+        "preferredCuisines": [
+          "Biryani",
+          "Chinese"
+        ],
+        "spiceLevel": "Hot",
+        "dietary": [
+          "None"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-ananya",
+      "name": "Ananya Menon",
+      "email": "ananya@iitm.demo",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-sarayu",
+      "preferences": {
+        "budgetRange": [
+          100,
+          240
+        ],
+        "preferredCuisines": [
+          "Chinese",
+          "South Indian"
+        ],
+        "spiceLevel": "Medium",
+        "dietary": [
+          "Vegetarian"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-karthik",
+      "name": "Karthik S",
+      "email": "karthik@iitm.demo",
+      "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop&crop=face",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-ganga",
+      "preferences": {
+        "budgetRange": [
+          150,
+          320
+        ],
+        "preferredCuisines": [
+          "Biryani",
+          "North Indian"
+        ],
+        "spiceLevel": "Medium",
+        "dietary": [
+          "Halal"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-meera",
+      "name": "Meera Nair",
+      "email": "meera@iitm.demo",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&crop=face",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-yamuna",
+      "preferences": {
+        "budgetRange": [
+          100,
+          220
+        ],
+        "preferredCuisines": [
+          "South Indian",
+          "Healthy"
+        ],
+        "spiceLevel": "Mild",
+        "dietary": [
+          "Vegetarian",
+          "Vegan"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-vikram",
+      "name": "Vikram Patel",
+      "email": "vikram@iitm.demo",
+      "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=80&h=80&fit=crop&crop=face",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-cauvery",
+      "preferences": {
+        "budgetRange": [
+          120,
+          280
+        ],
+        "preferredCuisines": [
+          "Biryani",
+          "Fast Food",
+          "Street Food"
+        ],
+        "spiceLevel": "Hot",
+        "dietary": [
+          "None"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-divya",
+      "name": "Divya Iyer",
+      "email": "divya@iitm.demo",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-sarayu",
+      "preferences": {
+        "budgetRange": [
+          150,
+          300
+        ],
+        "preferredCuisines": [
+          "Italian",
+          "Healthy",
+          "Chinese"
+        ],
+        "spiceLevel": "Mild",
+        "dietary": [
+          "Vegetarian"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-rohan",
+      "name": "Rohan Das",
+      "email": "rohan@iitm.demo",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-ganga",
+      "preferences": {
+        "budgetRange": [
+          100,
+          250
+        ],
+        "preferredCuisines": [
+          "Chinese",
+          "Street Food",
+          "Biryani"
+        ],
+        "spiceLevel": "Extra Hot",
+        "dietary": [
+          "None"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-sneha",
+      "name": "Sneha Reddy",
+      "email": "sneha@iitm.demo",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-yamuna",
+      "preferences": {
+        "budgetRange": [
+          140,
+          280
+        ],
+        "preferredCuisines": [
+          "Biryani",
+          "South Indian"
+        ],
+        "spiceLevel": "Medium",
+        "dietary": [
+          "None"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-aditya",
+      "name": "Aditya Rao",
+      "email": "aditya@iitm.demo",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-velachery-pg",
+      "preferences": {
+        "budgetRange": [
+          120,
+          240
+        ],
+        "preferredCuisines": [
+          "Street Food",
+          "North Indian",
+          "Biryani"
+        ],
+        "spiceLevel": "Medium",
+        "dietary": [
+          "Vegetarian"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-priya",
+      "name": "Priya Krishnan",
+      "email": "priya@iitm.demo",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-cauvery",
+      "preferences": {
+        "budgetRange": [
+          180,
+          350
+        ],
+        "preferredCuisines": [
+          "Healthy",
+          "Italian",
+          "South Indian"
+        ],
+        "spiceLevel": "Mild",
+        "dietary": [
+          "Gluten-Free"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-srm-1",
+      "name": "Nikhil Verma",
+      "email": "nikhil@srm.demo",
+      "campusId": "srm-chennai",
+      "hostelClusterId": "srm-nelson",
+      "preferences": {
+        "budgetRange": [
+          120,
+          250
+        ],
+        "preferredCuisines": [
+          "Biryani",
+          "Chinese"
+        ],
+        "spiceLevel": "Hot",
+        "dietary": [
+          "None"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-srm-2",
+      "name": "Aishwarya P",
+      "email": "aishwarya@srm.demo",
+      "campusId": "srm-chennai",
+      "hostelClusterId": "srm-kaari",
+      "preferences": {
+        "budgetRange": [
+          100,
+          220
+        ],
+        "preferredCuisines": [
+          "South Indian",
+          "Street Food"
+        ],
+        "spiceLevel": "Medium",
+        "dietary": [
+          "Vegetarian"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-srm-3",
+      "name": "Harish Balaji",
+      "email": "harish@srm.demo",
+      "campusId": "srm-chennai",
+      "hostelClusterId": "srm-nelson",
+      "preferences": {
+        "budgetRange": [
+          150,
+          300
+        ],
+        "preferredCuisines": [
+          "Biryani",
+          "North Indian",
+          "Fast Food"
+        ],
+        "spiceLevel": "Medium",
+        "dietary": [
+          "None"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-srm-4",
+      "name": "Kavya Nair",
+      "email": "kavya@srm.demo",
+      "campusId": "srm-chennai",
+      "hostelClusterId": "srm-potheri-pg",
+      "preferences": {
+        "budgetRange": [
+          150,
+          320
+        ],
+        "preferredCuisines": [
+          "Chinese",
+          "Italian"
+        ],
+        "spiceLevel": "Mild",
+        "dietary": [
+          "Vegetarian"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-vit-1",
+      "name": "Siddharth M",
+      "email": "sid@vit.demo",
+      "campusId": "vit-vellore",
+      "hostelClusterId": "vit-q-block",
+      "preferences": {
+        "budgetRange": [
+          100,
+          260
+        ],
+        "preferredCuisines": [
+          "Biryani",
+          "Chinese",
+          "Street Food"
+        ],
+        "spiceLevel": "Hot",
+        "dietary": [
+          "None"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-vit-2",
+      "name": "Tanvi Joshi",
+      "email": "tanvi@vit.demo",
+      "campusId": "vit-vellore",
+      "hostelClusterId": "vit-lh-b",
+      "preferences": {
+        "budgetRange": [
+          140,
+          280
+        ],
+        "preferredCuisines": [
+          "Healthy",
+          "South Indian"
+        ],
+        "spiceLevel": "Mild",
+        "dietary": [
+          "Vegetarian",
+          "Vegan"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-vit-3",
+      "name": "Pranav R",
+      "email": "pranav@vit.demo",
+      "campusId": "vit-vellore",
+      "hostelClusterId": "vit-katpadi-pg",
+      "preferences": {
+        "budgetRange": [
+          120,
+          250
+        ],
+        "preferredCuisines": [
+          "Biryani",
+          "North Indian"
+        ],
+        "spiceLevel": "Medium",
+        "dietary": [
+          "None"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-amr-1",
+      "name": "Aravind Subramanian",
+      "email": "aravind@amrita.demo",
+      "campusId": "amrita-chennai",
+      "hostelClusterId": "amrita-kashyap",
+      "preferences": {
+        "budgetRange": [
+          120,
+          260
+        ],
+        "preferredCuisines": [
+          "South Indian",
+          "Biryani"
+        ],
+        "spiceLevel": "Medium",
+        "dietary": [
+          "None"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-amr-2",
+      "name": "Harini Krishnan",
+      "email": "harini@amrita.demo",
+      "campusId": "amrita-chennai",
+      "hostelClusterId": "amrita-gargi",
+      "preferences": {
+        "budgetRange": [
+          100,
+          220
+        ],
+        "preferredCuisines": [
+          "South Indian",
+          "Chinese"
+        ],
+        "spiceLevel": "Mild",
+        "dietary": [
+          "Vegetarian"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-amr-3",
+      "name": "Keshav Raman",
+      "email": "keshav@amrita.demo",
+      "campusId": "amrita-chennai",
+      "hostelClusterId": "amrita-kashyap",
+      "preferences": {
+        "budgetRange": [
+          140,
+          280
+        ],
+        "preferredCuisines": [
+          "Biryani",
+          "Chinese",
+          "Street Food"
+        ],
+        "spiceLevel": "Hot",
+        "dietary": [
+          "None"
+        ]
+      },
+      "isDemoSeed": true
+    },
+    {
+      "id": "st-amr-4",
+      "name": "Lakshmi Menon",
+      "email": "lakshmi@amrita.demo",
+      "campusId": "amrita-chennai",
+      "hostelClusterId": "amrita-vengal-pg",
+      "preferences": {
+        "budgetRange": [
+          120,
+          240
+        ],
+        "preferredCuisines": [
+          "Chinese",
+          "Street Food"
+        ],
+        "spiceLevel": "Medium",
+        "dietary": [
+          "Vegetarian"
+        ]
+      },
+      "isDemoSeed": true
+    }
+  ],
+  "currentUser": {
+    "id": "user-001",
+    "name": "Arjun Sharma",
+    "email": "arjun.sharma@iitm.demo",
+    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
+    "campusId": "amrita-chennai",
+    "preferences": {
+      "budgetRange": [
+        50,
+        150
+      ],
+      "preferredCuisines": [
+        "Biryani",
+        "Chinese",
+        "South Indian"
+      ],
+      "spiceLevel": "Extra Hot",
+      "dietary": [
+        "Vegetarian"
+      ],
+      "hostelClusterId": "amrita-gargi",
+      "hostelLocation": "Gargi Bhawan, Amrita Vishwa Vidyapeetham, Chennai",
+      "notificationsEnabled": true,
+      "darkMode": false
+    },
+    "savedItems": [
+      "bb-chicken-biryani",
+      "wtw-schezwan-fried-rice",
+      "ss-masala-dosa"
+    ]
+  },
+  "mealWindows": [
+    {
+      "id": "mw-iitm-chinese",
+      "campusId": "iit-madras",
+      "hostelClusterIds": [
+        "iitm-ganga",
+        "iitm-sarayu"
+      ],
+      "title": "Chinese Cravings Batch",
+      "description": "Schezwan fried rice, chilli paneer, and momos batched for Hostel Zone A drop-off.",
+      "startTime": "2026-12-21T06:02:33.895Z",
+      "endTime": "2026-12-21T06:52:33.895Z",
+      "participatingRestaurants": [
+        "wok-this-way",
+        "momo-magic"
+      ],
+      "popularItems": [
+        "wtw-schezwan-fried-rice",
+        "wtw-chilli-paneer",
+        "mm-steamed-momos"
+      ],
+      "participants": [
+        {
+          "userId": "st-rahul",
+          "name": "Rahul Kumar",
+          "hostelClusterId": "iitm-ganga",
+          "hostelName": "Ganga Hostel",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face",
+          "joinedAt": "2026-12-21T06:03:33.895Z",
+          "estimatedOrderValue": 210,
+          "selectedCuisines": [
+            "Chinese"
+          ],
+          "dietary": [
+            "None"
+          ]
+        },
+        {
+          "userId": "st-ananya",
+          "name": "Ananya Menon",
+          "hostelClusterId": "iitm-sarayu",
+          "hostelName": "Sarayu Hostel",
+          "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face",
+          "joinedAt": "2026-12-21T06:06:33.895Z",
+          "estimatedOrderValue": 185,
+          "selectedCuisines": [
+            "Chinese"
+          ],
+          "dietary": [
+            "Vegetarian"
+          ]
+        },
+        {
+          "userId": "st-rohan",
+          "name": "Rohan Das",
+          "hostelClusterId": "iitm-ganga",
+          "hostelName": "Ganga Hostel",
+          "joinedAt": "2026-12-21T06:08:33.895Z",
+          "estimatedOrderValue": 240,
+          "selectedCuisines": [
+            "Chinese",
+            "Street Food"
+          ],
+          "dietary": [
+            "None"
+          ]
+        },
+        {
+          "userId": "st-divya",
+          "name": "Divya Iyer",
+          "hostelClusterId": "iitm-sarayu",
+          "hostelName": "Sarayu Hostel",
+          "joinedAt": "2026-12-21T06:11:33.895Z",
+          "estimatedOrderValue": 195,
+          "selectedCuisines": [
+            "Chinese"
+          ],
+          "dietary": [
+            "Vegetarian"
+          ]
+        },
+        {
+          "userId": "st-karthik",
+          "name": "Karthik S",
+          "hostelClusterId": "iitm-ganga",
+          "hostelName": "Ganga Hostel",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop&crop=face",
+          "joinedAt": "2026-12-21T06:13:33.895Z",
+          "estimatedOrderValue": 220,
+          "selectedCuisines": [
+            "Chinese"
+          ],
+          "dietary": [
+            "Halal"
+          ]
+        },
+        {
+          "userId": "st-sneha",
+          "name": "Sneha Reddy",
+          "hostelClusterId": "iitm-yamuna",
+          "hostelName": "Yamuna Hostel",
+          "joinedAt": "2026-12-21T06:15:33.895Z",
+          "estimatedOrderValue": 175,
+          "selectedCuisines": [
+            "Chinese"
+          ],
+          "dietary": [
+            "None"
+          ]
+        }
+      ],
+      "minParticipants": 5,
+      "maxParticipants": 12,
+      "cuisines": [
+        "Chinese",
+        "Street Food"
+      ],
+      "tags": [
+        "Live Now",
+        "Zone A Drop"
+      ],
+      "isPrivate": false,
+      "dataSource": "demo"
+    },
+    {
+      "id": "mw-iitm-biryani",
+      "campusId": "iit-madras",
+      "hostelClusterIds": [
+        "iitm-ganga",
+        "iitm-cauvery",
+        "iitm-velachery-pg"
+      ],
+      "title": "Biryani Bonanza",
+      "description": "Authentic dum biryani from Biryani Bliss & Spice Route. Split delivery down via grouped rider trips.",
+      "startTime": "2026-12-21T06:37:33.895Z",
+      "endTime": "2026-12-21T07:52:33.895Z",
+      "participatingRestaurants": [
+        "biryani-bliss",
+        "spice-route"
+      ],
+      "popularItems": [
+        "bb-chicken-biryani",
+        "bb-veg-biryani",
+        "bb-chicken-65",
+        "sr-butter-chicken"
+      ],
+      "participants": [
+        {
+          "userId": "st-rahul",
+          "name": "Rahul Kumar",
+          "hostelClusterId": "iitm-ganga",
+          "hostelName": "Ganga Hostel",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face",
+          "joinedAt": "2026-12-21T05:37:33.895Z",
+          "estimatedOrderValue": 249,
+          "selectedCuisines": [
+            "Biryani"
+          ],
+          "dietary": [
+            "None"
+          ]
+        },
+        {
+          "userId": "st-karthik",
+          "name": "Karthik S",
+          "hostelClusterId": "iitm-ganga",
+          "hostelName": "Ganga Hostel",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop&crop=face",
+          "joinedAt": "2026-12-21T05:43:33.895Z",
+          "estimatedOrderValue": 299,
+          "selectedCuisines": [
+            "Biryani",
+            "North Indian"
+          ],
+          "dietary": [
+            "Halal"
+          ]
+        },
+        {
+          "userId": "st-vikram",
+          "name": "Vikram Patel",
+          "hostelClusterId": "iitm-cauvery",
+          "hostelName": "Cauvery Hostel",
+          "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=80&h=80&fit=crop&crop=face",
+          "joinedAt": "2026-12-21T05:51:33.895Z",
+          "estimatedOrderValue": 249,
+          "selectedCuisines": [
+            "Biryani"
+          ],
+          "dietary": [
+            "None"
+          ]
+        },
+        {
+          "userId": "st-sneha",
+          "name": "Sneha Reddy",
+          "hostelClusterId": "iitm-yamuna",
+          "hostelName": "Yamuna Hostel",
+          "joinedAt": "2026-12-21T05:59:33.895Z",
+          "estimatedOrderValue": 199,
+          "selectedCuisines": [
+            "Biryani"
+          ],
+          "dietary": [
+            "None"
+          ]
+        },
+        {
+          "userId": "st-aditya",
+          "name": "Aditya Rao",
+          "hostelClusterId": "iitm-velachery-pg",
+          "hostelName": "PG - Velachery Gate",
+          "joinedAt": "2026-12-21T06:07:33.895Z",
+          "estimatedOrderValue": 229,
+          "selectedCuisines": [
+            "North Indian",
+            "Biryani"
+          ],
+          "dietary": [
+            "Vegetarian"
+          ]
+        }
+      ],
+      "minParticipants": 6,
+      "maxParticipants": 14,
+      "cuisines": [
+        "Biryani",
+        "North Indian"
+      ],
+      "tags": [
+        "Most Popular",
+        "Quiz Week Pick"
+      ],
+      "isPrivate": false,
+      "dataSource": "demo"
+    },
+    {
+      "id": "mw-iitm-south",
+      "campusId": "iit-madras",
+      "hostelClusterIds": [
+        "iitm-sarayu",
+        "iitm-yamuna"
+      ],
+      "title": "South Indian Tiffin Run",
+      "description": "Crispy masala dosas and fluffy idli-sambar from South Spice. Light, fast, and budget-friendly.",
+      "startTime": "2026-12-21T07:02:33.895Z",
+      "endTime": "2026-12-21T08:17:33.895Z",
+      "participatingRestaurants": [
+        "south-spice"
+      ],
+      "popularItems": [
+        "ss-masala-dosa",
+        "ss-idli-sambar",
+        "ss-uttapam"
+      ],
+      "participants": [
+        {
+          "userId": "st-ananya",
+          "name": "Ananya Menon",
+          "hostelClusterId": "iitm-sarayu",
+          "hostelName": "Sarayu Hostel",
+          "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face",
+          "joinedAt": "2026-12-21T05:47:33.895Z",
+          "estimatedOrderValue": 135,
+          "selectedCuisines": [
+            "South Indian"
+          ],
+          "dietary": [
+            "Vegetarian"
+          ]
+        },
+        {
+          "userId": "st-meera",
+          "name": "Meera Nair",
+          "hostelClusterId": "iitm-yamuna",
+          "hostelName": "Yamuna Hostel",
+          "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&crop=face",
+          "joinedAt": "2026-12-21T05:55:33.895Z",
+          "estimatedOrderValue": 158,
+          "selectedCuisines": [
+            "South Indian"
+          ],
+          "dietary": [
+            "Vegetarian",
+            "Vegan"
+          ]
+        },
+        {
+          "userId": "st-sneha",
+          "name": "Sneha Reddy",
+          "hostelClusterId": "iitm-yamuna",
+          "hostelName": "Yamuna Hostel",
+          "joinedAt": "2026-12-21T06:05:33.895Z",
+          "estimatedOrderValue": 120,
+          "selectedCuisines": [
+            "South Indian"
+          ],
+          "dietary": [
+            "None"
+          ]
+        }
+      ],
+      "minParticipants": 5,
+      "maxParticipants": 12,
+      "cuisines": [
+        "South Indian"
+      ],
+      "tags": [
+        "Pure Veg",
+        "Budget Friendly"
+      ],
+      "isPrivate": false,
+      "dataSource": "demo"
+    },
+    {
+      "id": "mw-iitm-snacks",
+      "campusId": "iit-madras",
+      "hostelClusterIds": [],
+      "title": "Evening Chai & Street Eats",
+      "description": "Quick bites from right outside Campus Gate — vada pav, chaat platters, and momos for study breaks.",
+      "startTime": "2026-12-21T08:37:33.895Z",
+      "endTime": "2026-12-21T09:57:33.895Z",
+      "participatingRestaurants": [
+        "street-eats",
+        "momo-magic"
+      ],
+      "popularItems": [
+        "se-chaat-platter",
+        "se-vada-pav",
+        "mm-steamed-momos"
+      ],
+      "participants": [
+        {
+          "userId": "st-vikram",
+          "name": "Vikram Patel",
+          "hostelClusterId": "iitm-cauvery",
+          "hostelName": "Cauvery Hostel",
+          "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=80&h=80&fit=crop&crop=face",
+          "joinedAt": "2026-12-21T05:29:33.895Z",
+          "estimatedOrderValue": 140,
+          "selectedCuisines": [
+            "Street Food"
+          ],
+          "dietary": [
+            "None"
+          ]
+        },
+        {
+          "userId": "st-aditya",
+          "name": "Aditya Rao",
+          "hostelClusterId": "iitm-velachery-pg",
+          "hostelName": "PG - Velachery Gate",
+          "joinedAt": "2026-12-21T05:42:33.895Z",
+          "estimatedOrderValue": 165,
+          "selectedCuisines": [
+            "Street Food"
+          ],
+          "dietary": [
+            "Vegetarian"
+          ]
+        }
+      ],
+      "minParticipants": 5,
+      "maxParticipants": 16,
+      "cuisines": [
+        "Street Food",
+        "Fast Food"
+      ],
+      "tags": [
+        "Study Break",
+        "Under ₹180"
+      ],
+      "isPrivate": false,
+      "dataSource": "demo"
+    },
+    {
+      "id": "mw-iitm-healthy",
+      "campusId": "iit-madras",
+      "hostelClusterIds": [
+        "iitm-yamuna",
+        "iitm-cauvery"
+      ],
+      "title": "Healthy Dinner Bowls",
+      "description": "High-protein buddha bowls and macro-friendly dinners for late-night coders and gym regulars.",
+      "startTime": "2026-12-21T10:17:33.895Z",
+      "endTime": "2026-12-21T11:47:33.895Z",
+      "participatingRestaurants": [
+        "healthy-bowl"
+      ],
+      "popularItems": [
+        "hb-protein-bowl",
+        "hb-buddha-bowl",
+        "hb-smoothie-bowl"
+      ],
+      "participants": [
+        {
+          "userId": "st-meera",
+          "name": "Meera Nair",
+          "hostelClusterId": "iitm-yamuna",
+          "hostelName": "Yamuna Hostel",
+          "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&crop=face",
+          "joinedAt": "2026-12-21T05:12:33.895Z",
+          "estimatedOrderValue": 280,
+          "selectedCuisines": [
+            "Healthy"
+          ],
+          "dietary": [
+            "Vegetarian",
+            "Vegan"
+          ]
+        },
+        {
+          "userId": "st-priya",
+          "name": "Priya Krishnan",
+          "hostelClusterId": "iitm-cauvery",
+          "hostelName": "Cauvery Hostel",
+          "joinedAt": "2026-12-21T05:35:33.895Z",
+          "estimatedOrderValue": 310,
+          "selectedCuisines": [
+            "Healthy"
+          ],
+          "dietary": [
+            "Gluten-Free"
+          ]
+        }
+      ],
+      "minParticipants": 4,
+      "maxParticipants": 10,
+      "cuisines": [
+        "Healthy",
+        "Continental"
+      ],
+      "tags": [
+        "High Protein",
+        "Vegan Option"
+      ],
+      "isPrivate": false,
+      "dataSource": "demo"
+    },
+    {
+      "id": "mw-iitm-private",
+      "campusId": "iit-madras",
+      "hostelClusterIds": [
+        "iitm-ganga"
+      ],
+      "title": "Ganga Wing B Night Batch",
+      "description": "Private batch for Ganga Hostel Wing B. Nearly full — lock your slot before rider dispatch.",
+      "startTime": "2026-12-21T06:47:33.895Z",
+      "endTime": "2026-12-21T07:42:33.895Z",
+      "participatingRestaurants": [
+        "biryani-bliss",
+        "wok-this-way"
+      ],
+      "popularItems": [
+        "bb-chicken-biryani",
+        "wtw-schezwan-fried-rice"
+      ],
+      "participants": [
+        {
+          "userId": "st-rahul",
+          "name": "Rahul Kumar",
+          "hostelClusterId": "iitm-ganga",
+          "hostelName": "Ganga Hostel",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face",
+          "joinedAt": "2026-12-21T05:52:33.895Z",
+          "estimatedOrderValue": 249,
+          "selectedCuisines": [
+            "Biryani"
+          ],
+          "dietary": [
+            "None"
+          ]
+        },
+        {
+          "userId": "st-karthik",
+          "name": "Karthik S",
+          "hostelClusterId": "iitm-ganga",
+          "hostelName": "Ganga Hostel",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop&crop=face",
+          "joinedAt": "2026-12-21T05:57:33.895Z",
+          "estimatedOrderValue": 249,
+          "selectedCuisines": [
+            "Biryani"
+          ],
+          "dietary": [
+            "Halal"
+          ]
+        },
+        {
+          "userId": "st-rohan",
+          "name": "Rohan Das",
+          "hostelClusterId": "iitm-ganga",
+          "hostelName": "Ganga Hostel",
+          "joinedAt": "2026-12-21T06:02:33.895Z",
+          "estimatedOrderValue": 210,
+          "selectedCuisines": [
+            "Chinese"
+          ],
+          "dietary": [
+            "None"
+          ]
+        },
+        {
+          "userId": "st-aditya",
+          "name": "Aditya Rao",
+          "hostelClusterId": "iitm-velachery-pg",
+          "hostelName": "PG - Velachery Gate",
+          "joinedAt": "2026-12-21T06:05:33.895Z",
+          "estimatedOrderValue": 199,
+          "selectedCuisines": [
+            "Biryani"
+          ],
+          "dietary": [
+            "Vegetarian"
+          ]
+        },
+        {
+          "userId": "st-vikram",
+          "name": "Vikram Patel",
+          "hostelClusterId": "iitm-cauvery",
+          "hostelName": "Cauvery Hostel",
+          "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=80&h=80&fit=crop&crop=face",
+          "joinedAt": "2026-12-21T06:10:33.895Z",
+          "estimatedOrderValue": 235,
+          "selectedCuisines": [
+            "Biryani"
+          ],
+          "dietary": [
+            "None"
+          ]
+        }
+      ],
+      "minParticipants": 4,
+      "maxParticipants": 6,
+      "cuisines": [
+        "Biryani",
+        "Chinese"
+      ],
+      "tags": [
+        "Private",
+        "Wing B"
+      ],
+      "isPrivate": true,
+      "inviteCode": "GANGA26",
+      "dataSource": "demo"
+    },
+    {
+      "id": "mw-srm-biryani",
+      "campusId": "srm-chennai",
+      "hostelClusterIds": [
+        "srm-nelson",
+        "srm-kaari"
+      ],
+      "title": "SRM Biryani Rush",
+      "description": "Group biryani batch for Nelson Mandela & Kaari hostels during Tech Fest prep.",
+      "startTime": "2026-12-21T06:07:33.895Z",
+      "endTime": "2026-12-21T07:02:33.895Z",
+      "participatingRestaurants": [
+        "biryani-bliss",
+        "spice-route"
+      ],
+      "popularItems": [
+        "bb-chicken-biryani",
+        "bb-veg-biryani",
+        "sr-butter-chicken"
+      ],
+      "participants": [
+        {
+          "userId": "st-srm-1",
+          "name": "Nikhil Verma",
+          "hostelClusterId": "srm-nelson",
+          "hostelName": "Nelson Mandela Hostel",
+          "joinedAt": "2026-12-21T06:01:33.895Z",
+          "estimatedOrderValue": 249,
+          "selectedCuisines": [
+            "Biryani"
+          ],
+          "dietary": [
+            "None"
+          ]
+        },
+        {
+          "userId": "st-srm-3",
+          "name": "Harish Balaji",
+          "hostelClusterId": "srm-nelson",
+          "hostelName": "Nelson Mandela Hostel",
+          "joinedAt": "2026-12-21T06:07:33.895Z",
+          "estimatedOrderValue": 279,
+          "selectedCuisines": [
+            "Biryani",
+            "North Indian"
+          ],
+          "dietary": [
+            "None"
+          ]
+        }
+      ],
+      "minParticipants": 5,
+      "maxParticipants": 12,
+      "cuisines": [
+        "Biryani",
+        "North Indian"
+      ],
+      "tags": [
+        "Live Now",
+        "Tech Fest"
+      ],
+      "isPrivate": false,
+      "dataSource": "demo"
+    },
+    {
+      "id": "mw-srm-tiffin",
+      "campusId": "srm-chennai",
+      "hostelClusterIds": [
+        "srm-kaari",
+        "srm-potheri-pg"
+      ],
+      "title": "Potheri Chinese & Tiffin",
+      "description": "Affordable dosas, noodles, and momos for afternoon lab breaks.",
+      "startTime": "2026-12-21T06:52:33.895Z",
+      "endTime": "2026-12-21T08:07:33.895Z",
+      "participatingRestaurants": [
+        "south-spice",
+        "wok-this-way"
+      ],
+      "popularItems": [
+        "ss-masala-dosa",
+        "wtw-schezwan-fried-rice"
+      ],
+      "participants": [
+        {
+          "userId": "st-srm-2",
+          "name": "Aishwarya P",
+          "hostelClusterId": "srm-kaari",
+          "hostelName": "Kaari Hostel",
+          "joinedAt": "2026-12-21T05:49:33.895Z",
+          "estimatedOrderValue": 120,
+          "selectedCuisines": [
+            "South Indian"
+          ],
+          "dietary": [
+            "Vegetarian"
+          ]
+        },
+        {
+          "userId": "st-srm-4",
+          "name": "Kavya Nair",
+          "hostelClusterId": "srm-potheri-pg",
+          "hostelName": "PG - Potheri",
+          "joinedAt": "2026-12-21T06:02:33.895Z",
+          "estimatedOrderValue": 195,
+          "selectedCuisines": [
+            "Chinese"
+          ],
+          "dietary": [
+            "Vegetarian"
+          ]
+        }
+      ],
+      "minParticipants": 4,
+      "maxParticipants": 10,
+      "cuisines": [
+        "South Indian",
+        "Chinese"
+      ],
+      "tags": [
+        "Budget Friendly"
+      ],
+      "isPrivate": false,
+      "dataSource": "demo"
+    },
+    {
+      "id": "mw-vit-biryani",
+      "campusId": "vit-vellore",
+      "hostelClusterIds": [
+        "vit-q-block",
+        "vit-katpadi-pg"
+      ],
+      "title": "VIT Hostel Avenue Biryani",
+      "description": "Coordinated biryani and Chinese drop for Q-Block and Katpadi PG clusters.",
+      "startTime": "2026-12-21T06:32:33.895Z",
+      "endTime": "2026-12-21T07:47:33.895Z",
+      "participatingRestaurants": [
+        "biryani-bliss",
+        "wok-this-way"
+      ],
+      "popularItems": [
+        "bb-chicken-biryani",
+        "wtw-schezwan-fried-rice"
+      ],
+      "participants": [
+        {
+          "userId": "st-vit-1",
+          "name": "Siddharth M",
+          "hostelClusterId": "vit-q-block",
+          "hostelName": "Men's Q-Block",
+          "joinedAt": "2026-12-21T05:55:33.895Z",
+          "estimatedOrderValue": 249,
+          "selectedCuisines": [
+            "Biryani",
+            "Chinese"
+          ],
+          "dietary": [
+            "None"
+          ]
+        },
+        {
+          "userId": "st-vit-3",
+          "name": "Pranav R",
+          "hostelClusterId": "vit-katpadi-pg",
+          "hostelName": "PG - Katpadi",
+          "joinedAt": "2026-12-21T06:03:33.895Z",
+          "estimatedOrderValue": 210,
+          "selectedCuisines": [
+            "Biryani"
+          ],
+          "dietary": [
+            "None"
+          ]
+        }
+      ],
+      "minParticipants": 4,
+      "maxParticipants": 10,
+      "cuisines": [
+        "Biryani",
+        "Chinese"
+      ],
+      "tags": [
+        "Group Batch"
+      ],
+      "isPrivate": false,
+      "dataSource": "demo"
+    },
+    {
+      "id": "mw-amrita-tiffin",
+      "campusId": "amrita-chennai",
+      "hostelClusterIds": [
+        "amrita-gargi",
+        "amrita-kashyap"
+      ],
+      "title": "Amrita Bhawan Tiffin & Chinese",
+      "description": "Crispy masala dosas, idlis, and Schezwan fried rice coordinated across Gargi & Kashyap Bhawans.",
+      "startTime": "2026-12-21T06:09:33.895Z",
+      "endTime": "2026-12-21T07:02:33.895Z",
+      "participatingRestaurants": [
+        "south-spice",
+        "wok-this-way"
+      ],
+      "popularItems": [
+        "ss-masala-dosa",
+        "ss-idli-sambar",
+        "wtw-schezwan-fried-rice"
+      ],
+      "participants": [
+        {
+          "userId": "st-amr-1",
+          "name": "Aravind Subramanian",
+          "hostelClusterId": "amrita-kashyap",
+          "hostelName": "Kashyap Bhawan",
+          "joinedAt": "2026-12-21T05:59:33.895Z",
+          "estimatedOrderValue": 165,
+          "selectedCuisines": [
+            "South Indian"
+          ],
+          "dietary": [
+            "None"
+          ]
+        },
+        {
+          "userId": "st-amr-2",
+          "name": "Harini Krishnan",
+          "hostelClusterId": "amrita-gargi",
+          "hostelName": "Gargi Bhawan",
+          "joinedAt": "2026-12-21T06:05:33.895Z",
+          "estimatedOrderValue": 140,
+          "selectedCuisines": [
+            "South Indian",
+            "Chinese"
+          ],
+          "dietary": [
+            "Vegetarian"
+          ]
+        },
+        {
+          "userId": "st-amr-4",
+          "name": "Lakshmi Menon",
+          "hostelClusterId": "amrita-vengal-pg",
+          "hostelName": "PG - Vengal Gate",
+          "joinedAt": "2026-12-21T06:11:33.895Z",
+          "estimatedOrderValue": 189,
+          "selectedCuisines": [
+            "Chinese"
+          ],
+          "dietary": [
+            "Vegetarian"
+          ]
+        },
+        {
+          "userId": "user-001",
+          "name": "Arjun Sharma",
+          "hostelClusterId": "amrita-gargi",
+          "hostelName": "Gargi Bhawan",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
+          "joinedAt": "2026-12-21T06:22:11.792Z",
+          "estimatedOrderValue": 100,
+          "selectedCuisines": [
+            "South Indian",
+            "Chinese"
+          ],
+          "dietary": [
+            "Vegetarian"
+          ]
+        }
+      ],
+      "minParticipants": 4,
+      "maxParticipants": 10,
+      "cuisines": [
+        "South Indian",
+        "Chinese"
+      ],
+      "tags": [
+        "Live Now",
+        "Lab Week"
+      ],
+      "isPrivate": false,
+      "dataSource": "demo"
+    },
+    {
+      "id": "mw-amrita-biryani",
+      "campusId": "amrita-chennai",
+      "hostelClusterIds": [
+        "amrita-kashyap",
+        "amrita-vengal-pg"
+      ],
+      "title": "Vengal Evening Biryani Batch",
+      "description": "Coordinated dum biryani & street food run for Kashyap Bhawan and Vengal Gate PG residents.",
+      "startTime": "2026-12-21T06:47:33.895Z",
+      "endTime": "2026-12-21T08:02:33.895Z",
+      "participatingRestaurants": [
+        "biryani-bliss",
+        "street-eats"
+      ],
+      "popularItems": [
+        "bb-chicken-biryani",
+        "bb-veg-biryani",
+        "se-chaat-platter"
+      ],
+      "participants": [
+        {
+          "userId": "st-amr-1",
+          "name": "Aravind Subramanian",
+          "hostelClusterId": "amrita-kashyap",
+          "hostelName": "Kashyap Bhawan",
+          "joinedAt": "2026-12-21T05:53:33.895Z",
+          "estimatedOrderValue": 249,
+          "selectedCuisines": [
+            "Biryani"
+          ],
+          "dietary": [
+            "None"
+          ]
+        },
+        {
+          "userId": "st-amr-3",
+          "name": "Keshav Raman",
+          "hostelClusterId": "amrita-kashyap",
+          "hostelName": "Kashyap Bhawan",
+          "joinedAt": "2026-12-21T06:02:33.895Z",
+          "estimatedOrderValue": 249,
+          "selectedCuisines": [
+            "Biryani",
+            "Street Food"
+          ],
+          "dietary": [
+            "None"
+          ]
+        }
+      ],
+      "minParticipants": 4,
+      "maxParticipants": 12,
+      "cuisines": [
+        "Biryani",
+        "Street Food"
+      ],
+      "tags": [
+        "Evening Batch"
+      ],
+      "isPrivate": false,
+      "dataSource": "demo"
+    }
+  ],
+  "historicalOrders": [
+    {
+      "id": "ord-1",
+      "userId": "st-rahul",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-ganga",
+      "restaurantId": "biryani-bliss",
+      "items": [
+        {
+          "itemId": "bb-chicken-biryani",
+          "cuisine": "Biryani",
+          "price": 249,
+          "quantity": 2
+        }
+      ],
+      "totalAmount": 498,
+      "deliveryFee": 14,
+      "createdAt": "2026-12-20T08:17:33.895Z"
+    },
+    {
+      "id": "ord-2",
+      "userId": "st-ananya",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-sarayu",
+      "restaurantId": "wok-this-way",
+      "items": [
+        {
+          "itemId": "wtw-schezwan-fried-rice",
+          "cuisine": "Chinese",
+          "price": 189,
+          "quantity": 2
+        }
+      ],
+      "totalAmount": 378,
+      "deliveryFee": 12,
+      "createdAt": "2026-12-20T06:17:33.895Z"
+    },
+    {
+      "id": "ord-3",
+      "userId": "st-karthik",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-ganga",
+      "restaurantId": "biryani-bliss",
+      "items": [
+        {
+          "itemId": "bb-chicken-biryani",
+          "cuisine": "Biryani",
+          "price": 249,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 249,
+      "deliveryFee": 14,
+      "createdAt": "2026-12-20T04:17:33.895Z"
+    },
+    {
+      "id": "ord-4",
+      "userId": "st-meera",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-yamuna",
+      "restaurantId": "south-spice",
+      "items": [
+        {
+          "itemId": "ss-masala-dosa",
+          "cuisine": "South Indian",
+          "price": 89,
+          "quantity": 2
+        }
+      ],
+      "totalAmount": 178,
+      "deliveryFee": 9,
+      "createdAt": "2026-12-20T10:17:33.895Z"
+    },
+    {
+      "id": "ord-5",
+      "userId": "st-vikram",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-cauvery",
+      "restaurantId": "street-eats",
+      "items": [
+        {
+          "itemId": "se-chaat-platter",
+          "cuisine": "Street Food",
+          "price": 140,
+          "quantity": 2
+        }
+      ],
+      "totalAmount": 280,
+      "deliveryFee": 8,
+      "createdAt": "2026-12-20T12:17:33.895Z"
+    },
+    {
+      "id": "ord-6",
+      "userId": "st-priya",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-cauvery",
+      "restaurantId": "healthy-bowl",
+      "items": [
+        {
+          "itemId": "hb-protein-bowl",
+          "cuisine": "Healthy",
+          "price": 299,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 299,
+      "deliveryFee": 18,
+      "createdAt": "2026-12-20T14:17:33.895Z"
+    },
+    {
+      "id": "ord-7",
+      "userId": "st-rohan",
+      "campusId": "iit-madras",
+      "hostelClusterId": "iitm-ganga",
+      "restaurantId": "momo-magic",
+      "items": [
+        {
+          "itemId": "mm-steamed-momos",
+          "cuisine": "Chinese",
+          "price": 129,
+          "quantity": 2
+        }
+      ],
+      "totalAmount": 258,
+      "deliveryFee": 10,
+      "createdAt": "2026-12-20T16:17:33.895Z"
+    },
+    {
+      "id": "ord-8",
+      "userId": "st-srm-1",
+      "campusId": "srm-chennai",
+      "hostelClusterId": "srm-nelson",
+      "restaurantId": "biryani-bliss",
+      "items": [
+        {
+          "itemId": "bb-chicken-biryani",
+          "cuisine": "Biryani",
+          "price": 249,
+          "quantity": 2
+        }
+      ],
+      "totalAmount": 498,
+      "deliveryFee": 15,
+      "createdAt": "2026-12-20T09:17:33.895Z"
+    },
+    {
+      "id": "ord-9",
+      "userId": "st-srm-2",
+      "campusId": "srm-chennai",
+      "hostelClusterId": "srm-kaari",
+      "restaurantId": "south-spice",
+      "items": [
+        {
+          "itemId": "ss-masala-dosa",
+          "cuisine": "South Indian",
+          "price": 89,
+          "quantity": 2
+        }
+      ],
+      "totalAmount": 178,
+      "deliveryFee": 10,
+      "createdAt": "2026-12-20T11:17:33.895Z"
+    },
+    {
+      "id": "ord-10",
+      "userId": "st-vit-1",
+      "campusId": "vit-vellore",
+      "hostelClusterId": "vit-q-block",
+      "restaurantId": "biryani-bliss",
+      "items": [
+        {
+          "itemId": "bb-chicken-biryani",
+          "cuisine": "Biryani",
+          "price": 249,
+          "quantity": 2
+        }
+      ],
+      "totalAmount": 498,
+      "deliveryFee": 16,
+      "createdAt": "2026-12-20T10:17:33.895Z"
+    },
+    {
+      "id": "ord-11",
+      "userId": "st-amr-1",
+      "campusId": "amrita-chennai",
+      "hostelClusterId": "amrita-kashyap",
+      "restaurantId": "south-spice",
+      "items": [
+        {
+          "itemId": "ss-masala-dosa",
+          "cuisine": "South Indian",
+          "price": 89,
+          "quantity": 2
+        }
+      ],
+      "totalAmount": 178,
+      "deliveryFee": 11,
+      "createdAt": "2026-12-20T12:17:33.895Z"
+    },
+    {
+      "id": "ord-12",
+      "userId": "st-amr-3",
+      "campusId": "amrita-chennai",
+      "hostelClusterId": "amrita-kashyap",
+      "restaurantId": "biryani-bliss",
+      "items": [
+        {
+          "itemId": "bb-chicken-biryani",
+          "cuisine": "Biryani",
+          "price": 249,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 249,
+      "deliveryFee": 15,
+      "createdAt": "2026-12-20T15:17:33.895Z"
+    }
+  ],
+  "prepCommitments": []
+}
