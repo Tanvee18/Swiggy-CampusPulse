@@ -1,4 +1,4 @@
-# CampusCrave (formerly CampusPulse)
+# CampusCrave
 
 **Swiggy Food for Thought 2.0 Prototype** — Transparent campus food demand intelligence and coordinated **Smart Meal Windows** for students, restaurant partners, and campus administrators.
 
