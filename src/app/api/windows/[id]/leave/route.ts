@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { readDb, writeDb } from '@/lib/db';
+import { writeDb } from '@/lib/db';
+import { getAuthenticatedContext } from '@/lib/auth';
+import { buildScopedClientView } from '@/lib/scope';
 import { computeCampusDemandSummary } from '@/lib/demand-engine';
 
 export async function POST(
@@ -7,24 +9,31 @@ export async function POST(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const ctx = await getAuthenticatedContext();
+    if (!ctx) {
+      return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+    }
+    const { db, user } = ctx;
     const { id } = await context.params;
-    const db = await readDb();
     const targetWindow = db.mealWindows.find((w) => w.id === id);
 
     if (!targetWindow) {
       return NextResponse.json({ error: 'Meal Window not found.' }, { status: 404 });
     }
+    if (targetWindow.campusId !== user.campusId || targetWindow.mode !== user.mode) {
+      return NextResponse.json(
+        { error: 'Forbidden: Cross-campus modification denied.' },
+        { status: 403 }
+      );
+    }
 
-    targetWindow.participants = targetWindow.participants.filter(
-      (p) => p.userId !== db.currentUser.id
-    );
-
+    targetWindow.participants = targetWindow.participants.filter((p) => p.userId !== user.id);
     await writeDb(db);
 
     return NextResponse.json({
       window: targetWindow,
-      db,
-      demand: computeCampusDemandSummary(db, targetWindow.campusId),
+      db: buildScopedClientView(db, user),
+      demand: computeCampusDemandSummary(db, user.campusId, user.mode),
     });
   } catch (err) {
     console.error('POST /api/windows/[id]/leave failed:', err);

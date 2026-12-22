@@ -1,16 +1,19 @@
 import { create } from 'zustand';
 import type {
+  AppMode,
   Campus,
   CampusDemandSummary,
-  CampusPulseDatabase,
+  ClientDatabaseView,
   Cuisine,
   DeliveryCostBreakdown,
   Dietary,
   McpIntegrationStatus,
   RestaurantForecast,
+  SafeUser,
   SmartMealWindow,
   SpiceLevel,
   UserPreferences,
+  UserRole,
   WindowRecommendation,
 } from '@/types';
 import {
@@ -20,6 +23,30 @@ import {
   scoreWindowRecommendation,
 } from '@/lib/demand-engine';
 import { calculateWindowDeliveryCost } from '@/lib/delivery-cost';
+
+interface RegisterPayload {
+  name: string;
+  email: string;
+  password: string;
+  role: UserRole;
+  mode: AppMode;
+  campusId?: string;
+  hostelClusterId?: string;
+  // Manual mode admin campus creation
+  campusName?: string;
+  campusLocation?: string;
+  hostels?: string;
+  departments?: string;
+  studentCount?: number;
+  // Restaurant partner onboarding
+  restaurantName?: string;
+  restaurantLocation?: string;
+  cuisines?: Cuisine[];
+  avgPrepMinutes?: number;
+  distanceKm?: number;
+  // Student onboarding
+  preferredCuisines?: Cuisine[];
+}
 
 interface CreateWindowPayload {
   title: string;
@@ -40,16 +67,20 @@ interface JoinWindowPayload {
 }
 
 interface AppState {
-  db: CampusPulseDatabase | null;
+  db: ClientDatabaseView | null;
   demand: CampusDemandSummary | null;
   mcpStatus: McpIntegrationStatus | null;
+  authChecked: boolean;
   isLoading: boolean;
   isSyncing: boolean;
   error: string | null;
   isDarkMode: boolean;
 
-  // Actions backed by API routes
-  hydrate: (campusId?: string) => Promise<void>;
+  hydrate: () => Promise<void>;
+  login: (email: string, password: string) => Promise<{ ok: boolean; user?: SafeUser; error?: string }>;
+  register: (payload: RegisterPayload) => Promise<{ ok: boolean; user?: SafeUser; error?: string }>;
+  logout: () => Promise<void>;
+
   selectCampus: (campusId: string) => Promise<void>;
   selectHostelCluster: (clusterId: string) => Promise<void>;
   updatePreferences: (prefs: Partial<UserPreferences>) => Promise<void>;
@@ -63,14 +94,35 @@ interface AppState {
   ) => Promise<{ ok: boolean; window?: SmartMealWindow; error?: string }>;
   togglePrepCommitment: (
     restaurantId: string,
-    campusId: string,
     windowId: string,
     batchQuantities: { itemId: string; quantity: number }[]
-  ) => Promise<void>;
+  ) => Promise<{ ok: boolean; error?: string }>;
+  updateRestaurant: (payload: {
+    restaurantId: string;
+    name?: string;
+    location?: string;
+    avgPrepMinutes?: number;
+    isOpen?: boolean;
+    cuisines?: Cuisine[];
+    newItem?: { name: string; price: number; description?: string; cuisine?: Cuisine; isVeg?: boolean };
+  }) => Promise<{ ok: boolean; error?: string }>;
+  updateCampusAdmin: (payload: {
+    name?: string;
+    location?: string;
+    occasionNote?: string;
+    departments?: string[];
+    newCluster?: { name: string; zone?: string; distanceFromGateKm?: number; studentCapacity?: number };
+  }) => Promise<{ ok: boolean; error?: string }>;
+  addAdminRestaurant: (payload: {
+    name: string;
+    location?: string;
+    cuisines?: Cuisine[];
+    avgPrepMinutes?: number;
+    distanceKm?: number;
+  }) => Promise<{ ok: boolean; error?: string }>;
   resetDemoData: () => Promise<void>;
   toggleDarkMode: () => void;
 
-  // Derived selectors (strictly computed from db)
   getCurrentCampus: () => Campus | null;
   getCampusWindows: () => SmartMealWindow[];
   getWindowById: (id: string) => SmartMealWindow | undefined;
@@ -85,30 +137,105 @@ export const useAppStore = create<AppState>()((set, get) => ({
   db: null,
   demand: null,
   mcpStatus: null,
+  authChecked: false,
   isLoading: false,
   isSyncing: false,
   error: null,
   isDarkMode: false,
 
-  hydrate: async (campusId) => {
+  hydrate: async () => {
     set({ isLoading: !get().db, error: null });
     try {
-      const url = campusId ? `/api/state?campusId=${encodeURIComponent(campusId)}` : '/api/state';
-      const res = await fetch(url, { cache: 'no-store' });
+      const res = await fetch('/api/state', { cache: 'no-store' });
+      if (res.status === 401) {
+        set({
+          db: null,
+          demand: null,
+          mcpStatus: null,
+          authChecked: true,
+          isLoading: false,
+        });
+        return;
+      }
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Unable to load CampusPulse data');
+      if (!res.ok) throw new Error(data.error || 'Unable to load CampusCrave data');
       set({
         db: data.db,
         demand: data.demand,
         mcpStatus: data.mcpStatus,
+        authChecked: true,
         isLoading: false,
         isDarkMode: Boolean(data.db?.currentUser?.preferences?.darkMode),
       });
     } catch (err) {
       set({
+        authChecked: true,
         isLoading: false,
         error: err instanceof Error ? err.message : 'Network error loading data.',
       });
+    }
+  },
+
+  login: async (email, password) => {
+    set({ isSyncing: true, error: null });
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        set({ isSyncing: false, error: data.error });
+        return { ok: false, error: data.error };
+      }
+      set({
+        db: data.db,
+        demand: data.demand,
+        authChecked: true,
+        isSyncing: false,
+        isDarkMode: Boolean(data.user?.preferences?.darkMode),
+      });
+      return { ok: true, user: data.user };
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Login failed.';
+      set({ isSyncing: false, error: message });
+      return { ok: false, error: message };
+    }
+  },
+
+  register: async (payload) => {
+    set({ isSyncing: true, error: null });
+    try {
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        set({ isSyncing: false, error: data.error });
+        return { ok: false, error: data.error };
+      }
+      set({
+        db: data.db,
+        demand: data.demand,
+        authChecked: true,
+        isSyncing: false,
+      });
+      return { ok: true, user: data.user };
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Registration failed.';
+      set({ isSyncing: false, error: message });
+      return { ok: false, error: message };
+    }
+  },
+
+  logout: async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } finally {
+      set({ db: null, demand: null, error: null, authChecked: true });
     }
   },
 
@@ -216,14 +343,12 @@ export const useAppStore = create<AppState>()((set, get) => ({
   },
 
   createWindow: async (payload) => {
-    const db = get().db;
-    if (!db) return { ok: false, error: 'Database not loaded yet.' };
     set({ isSyncing: true, error: null });
     try {
       const res = await fetch('/api/windows', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...payload, campusId: db.currentUser.campusId }),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -239,22 +364,91 @@ export const useAppStore = create<AppState>()((set, get) => ({
     }
   },
 
-  togglePrepCommitment: async (restaurantId, campusId, windowId, batchQuantities) => {
+  togglePrepCommitment: async (restaurantId, windowId, batchQuantities) => {
     set({ isSyncing: true, error: null });
     try {
       const res = await fetch('/api/restaurant/prep', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ restaurantId, campusId, windowId, batchQuantities }),
+        body: JSON.stringify({ restaurantId, windowId, batchQuantities }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to update prep schedule');
+      if (!res.ok) {
+        set({ isSyncing: false, error: data.error });
+        return { ok: false, error: data.error };
+      }
       set({ db: data.db, isSyncing: false });
+      return { ok: true };
     } catch (err) {
-      set({
-        isSyncing: false,
-        error: err instanceof Error ? err.message : 'Failed to update prep schedule.',
+      const message = err instanceof Error ? err.message : 'Failed to update prep schedule.';
+      set({ isSyncing: false, error: message });
+      return { ok: false, error: message };
+    }
+  },
+
+  updateRestaurant: async (payload) => {
+    set({ isSyncing: true, error: null });
+    try {
+      const res = await fetch('/api/restaurant/manage', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
       });
+      const data = await res.json();
+      if (!res.ok) {
+        set({ isSyncing: false, error: data.error });
+        return { ok: false, error: data.error };
+      }
+      set({ db: data.db, isSyncing: false });
+      return { ok: true };
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to update restaurant.';
+      set({ isSyncing: false, error: message });
+      return { ok: false, error: message };
+    }
+  },
+
+  updateCampusAdmin: async (payload) => {
+    set({ isSyncing: true, error: null });
+    try {
+      const res = await fetch('/api/admin/campus', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        set({ isSyncing: false, error: data.error });
+        return { ok: false, error: data.error };
+      }
+      set({ db: data.db, demand: data.demand, isSyncing: false });
+      return { ok: true };
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to update campus.';
+      set({ isSyncing: false, error: message });
+      return { ok: false, error: message };
+    }
+  },
+
+  addAdminRestaurant: async (payload) => {
+    set({ isSyncing: true, error: null });
+    try {
+      const res = await fetch('/api/admin/restaurants', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        set({ isSyncing: false, error: data.error });
+        return { ok: false, error: data.error };
+      }
+      set({ db: data.db, isSyncing: false });
+      return { ok: true };
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to add restaurant.';
+      set({ isSyncing: false, error: message });
+      return { ok: false, error: message };
     }
   },
 
@@ -280,8 +474,9 @@ export const useAppStore = create<AppState>()((set, get) => ({
   toggleDarkMode: () => {
     const next = !get().isDarkMode;
     set({ isDarkMode: next });
-    // Persist non-blockingly
-    get().updatePreferences({ darkMode: next });
+    if (get().db) {
+      get().updatePreferences({ darkMode: next });
+    }
   },
 
   getCurrentCampus: () => {

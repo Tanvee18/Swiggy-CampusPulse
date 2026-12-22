@@ -1,7 +1,9 @@
 import type {
+  AppMode,
   Campus,
   CampusDemandSummary,
   CampusPulseDatabase,
+  ClientDatabaseView,
   ClusterDemandBreakdown,
   Cuisine,
   CuisineDemandScore,
@@ -18,12 +20,20 @@ import type {
 } from '@/types';
 import { calculateWindowDeliveryCost } from '@/lib/delivery-cost';
 
+type DemandDbInput = CampusPulseDatabase | ClientDatabaseView;
+
 /**
- * Transparent Rule-Based Weighted Demand Intelligence Engine
+ * Transparent Rule-Based Weighted Demand Intelligence Engine for CampusCrave.
  *
- * NOTE: This is NOT machine learning. It is a deterministic weighted scoring model
- * designed so a real ML pipeline can later replace `computeCuisineScores` behind
- * the same TypeScript interfaces.
+ * Weights (preserved across both Demo Mode and Manual Mode):
+ *   - 30% Student Preferences
+ *   - 35% Active Meal Window Participation
+ *   - 20% Historical Orders
+ *   - 15% Meal Timing & Campus Context
+ *
+ * IMPORTANT: When `historicalOrders` is empty (e.g. a newly created Manual Mode campus),
+ * the engine NEVER fabricates history. It marks the factor `isAvailable: false`,
+ * contributes 0 pts for history, and sets `historicalDataAvailable: false`.
  */
 
 export const DEMAND_WEIGHTS = {
@@ -55,9 +65,6 @@ function classifyDemandLevel(score: number): 'low' | 'medium' | 'high' | 'very_h
   return 'low';
 }
 
-/**
- * Computes demand scores for every cuisine active on a given campus.
- */
 export function computeCuisineDemandScores(
   campus: Campus,
   students: StudentProfile[],
@@ -65,19 +72,22 @@ export function computeCuisineDemandScores(
   historicalOrders: HistoricalOrder[],
   now: Date = new Date()
 ): CuisineDemandScore[] {
-  const campusStudents = students.filter((s) => s.campusId === campus.id);
+  const mode: AppMode = campus.mode;
+  const campusStudents = students.filter((s) => s.campusId === campus.id && s.mode === mode);
   const campusWindows = windows.filter(
-    (w) => w.campusId === campus.id && getWindowStatus(w, now.getTime()) !== 'expired'
+    (w) => w.campusId === campus.id && w.mode === mode && getWindowStatus(w, now.getTime()) !== 'expired'
   );
-  const campusOrders = historicalOrders.filter((o) => o.campusId === campus.id);
+  const campusOrders = historicalOrders.filter((o) => o.campusId === campus.id && o.mode === mode);
+  const hasHistory = campusOrders.length > 0;
 
-  // Gather candidate cuisines from actual data
   const cuisineSet = new Set<Cuisine>();
   campusStudents.forEach((s) => s.preferences.preferredCuisines.forEach((c) => cuisineSet.add(c)));
   campusWindows.forEach((w) => w.cuisines.forEach((c) => cuisineSet.add(c)));
   campusOrders.forEach((o) => o.items.forEach((i) => cuisineSet.add(i.cuisine)));
 
   const cuisines = Array.from(cuisineSet);
+  if (cuisines.length === 0) return [];
+
   const maxPrefCount = Math.max(
     1,
     ...cuisines.map(
@@ -94,20 +104,22 @@ export function computeCuisineDemandScores(
       }, 0)
     )
   );
-  const maxHistoricalCount = Math.max(
-    1,
-    ...cuisines.map((c) =>
-      campusOrders.reduce(
-        (sum, o) => sum + o.items.filter((i) => i.cuisine === c).reduce((s, i) => s + i.quantity, 0),
-        0
+  const maxHistoricalCount = hasHistory
+    ? Math.max(
+        1,
+        ...cuisines.map((c) =>
+          campusOrders.reduce(
+            (sum, o) =>
+              sum + o.items.filter((i) => i.cuisine === c).reduce((s, i) => s + i.quantity, 0),
+            0
+          )
+        )
       )
-    )
-  );
+    : 1;
 
-  // Deterministic meal timing / day-of-week boost (0 to 1)
   const hour = now.getHours();
   const isWeekend = now.getDay() === 0 || now.getDay() === 6;
-  const occasionBoost = campus.occasionNote ? 0.25 : 0;
+  const occasionBoost = campus.occasionNote ? 0.2 : 0;
 
   const scores: CuisineDemandScore[] = cuisines.map((cuisine) => {
     const interestedStudents = campusStudents.filter((s) =>
@@ -120,23 +132,24 @@ export function computeCuisineDemandScores(
       return sum + (explicitCount > 0 ? explicitCount : Math.round(w.participants.length * 0.4));
     }, 0);
 
-    const historicalCount = campusOrders.reduce(
-      (sum, o) =>
-        sum + o.items.filter((i) => i.cuisine === cuisine).reduce((s, i) => s + i.quantity, 0),
-      0
-    );
+    const historicalCount = hasHistory
+      ? campusOrders.reduce(
+          (sum, o) =>
+            sum + o.items.filter((i) => i.cuisine === cuisine).reduce((s, i) => s + i.quantity, 0),
+          0
+        )
+      : 0;
 
-    const prefNormalized = interestedStudents / maxPrefCount;
-    const activeNormalized = activeParticipants / maxActiveCount;
-    const histNormalized = historicalCount / maxHistoricalCount;
+    const prefNormalized = campusStudents.length > 0 ? interestedStudents / maxPrefCount : 0;
+    const activeNormalized = campusWindows.length > 0 ? activeParticipants / maxActiveCount : 0;
+    const histNormalized = hasHistory ? historicalCount / maxHistoricalCount : 0;
 
-    // Rule-based meal timing affinity
     let timingAffinity = 0.45;
-    if ((hour >= 11 && hour <= 15) && ['Biryani', 'North Indian', 'South Indian', 'Chinese'].includes(cuisine)) {
+    if (hour >= 11 && hour <= 15 && ['Biryani', 'North Indian', 'South Indian', 'Chinese'].includes(cuisine)) {
       timingAffinity = 0.85;
-    } else if ((hour >= 16 && hour <= 18) && ['Street Food', 'Fast Food', 'Beverages'].includes(cuisine)) {
+    } else if (hour >= 16 && hour <= 18 && ['Street Food', 'Fast Food', 'Beverages'].includes(cuisine)) {
       timingAffinity = 0.85;
-    } else if ((hour >= 19 && hour <= 23) && ['Biryani', 'Chinese', 'Italian', 'Healthy', 'Fast Food'].includes(cuisine)) {
+    } else if (hour >= 19 && hour <= 23 && ['Biryani', 'Chinese', 'Italian', 'Healthy', 'Fast Food'].includes(cuisine)) {
       timingAffinity = 0.9;
     }
     if (isWeekend && ['Biryani', 'Italian', 'Fast Food', 'Desserts'].includes(cuisine)) {
@@ -148,20 +161,31 @@ export function computeCuisineDemandScores(
       {
         label: 'Student Preferences',
         weight: DEMAND_WEIGHTS.studentPreferences,
-        rawSignal: `${interestedStudents}/${campusStudents.length} seeded students prefer ${cuisine}`,
+        rawSignal:
+          campusStudents.length > 0
+            ? `${interestedStudents}/${campusStudents.length} registered students prefer ${cuisine}`
+            : 'No student preference records yet',
         contribution: Math.round(prefNormalized * DEMAND_WEIGHTS.studentPreferences * 100),
+        isAvailable: campusStudents.length > 0,
       },
       {
         label: 'Active Window Participation',
         weight: DEMAND_WEIGHTS.activeParticipation,
-        rawSignal: `${activeParticipants} active participant signal${activeParticipants === 1 ? '' : 's'}`,
+        rawSignal:
+          campusWindows.length > 0
+            ? `${activeParticipants} active participant signal${activeParticipants === 1 ? '' : 's'}`
+            : 'No active Meal Windows yet',
         contribution: Math.round(activeNormalized * DEMAND_WEIGHTS.activeParticipation * 100),
+        isAvailable: campusWindows.length > 0,
       },
       {
         label: 'Historical Orders',
         weight: DEMAND_WEIGHTS.historicalOrders,
-        rawSignal: `${historicalCount} recorded past item${historicalCount === 1 ? '' : 's'}`,
-        contribution: Math.round(histNormalized * DEMAND_WEIGHTS.historicalOrders * 100),
+        rawSignal: hasHistory
+          ? `${historicalCount} recorded past item${historicalCount === 1 ? '' : 's'}`
+          : 'No historical orders available — estimate uses other signals',
+        contribution: hasHistory ? Math.round(histNormalized * DEMAND_WEIGHTS.historicalOrders * 100) : 0,
+        isAvailable: hasHistory,
       },
       {
         label: 'Timing & Campus Context',
@@ -170,6 +194,7 @@ export function computeCuisineDemandScores(
           ? `${hour}:00 meal slot + ${campus.occasionNote}`
           : `${hour}:00 meal slot${isWeekend ? ' (weekend)' : ' (weekday)'}`,
         contribution: Math.round(timingAffinity * DEMAND_WEIGHTS.timingAndOccasion * 100),
+        isAvailable: true,
       },
     ];
 
@@ -191,9 +216,6 @@ export function computeCuisineDemandScores(
   return scores.sort((a, b) => b.score - a.score);
 }
 
-/**
- * Generates high-demand meal periods for a campus from actual windows and historical orders.
- */
 function computeMealPeriods(
   campusWindows: SmartMealWindow[],
   campusOrders: HistoricalOrder[]
@@ -241,32 +263,46 @@ function computeMealPeriods(
   return forecasts.sort((a, b) => b.predictedOrders - a.predictedOrders);
 }
 
-/**
- * Full campus demand intelligence summary computed dynamically from the database.
- */
 export function computeCampusDemandSummary(
-  db: CampusPulseDatabase,
+  db: DemandDbInput,
   campusId: string,
+  mode?: AppMode,
   now: Date = new Date()
 ): CampusDemandSummary {
-  const campus = db.campuses.find((c) => c.id === campusId) ?? db.campuses[0];
-  const campusStudents = db.students.filter((s) => s.campusId === campus.id);
-  const campusWindows = db.mealWindows.filter((w) => w.campusId === campus.id);
+  const campus =
+    db.campuses.find((c) => c.id === campusId && (!mode || c.mode === mode)) ??
+    db.campuses.find((c) => !mode || c.mode === mode) ??
+    db.campuses[0];
+  const resolvedMode: AppMode = campus.mode;
+
+  const campusStudents = db.students.filter(
+    (s) => s.campusId === campus.id && s.mode === resolvedMode
+  );
+  const campusWindows = db.mealWindows.filter(
+    (w) => w.campusId === campus.id && w.mode === resolvedMode
+  );
   const activeOrUpcoming = campusWindows.filter((w) => getWindowStatus(w, now.getTime()) !== 'expired');
   const liveWindows = activeOrUpcoming.filter((w) => getWindowStatus(w, now.getTime()) === 'live');
   const upcomingWindows = activeOrUpcoming.filter(
     (w) => getWindowStatus(w, now.getTime()) === 'upcoming'
   );
-  const campusOrders = db.historicalOrders.filter((o) => o.campusId === campus.id);
+  const campusOrders = db.historicalOrders.filter(
+    (o) => o.campusId === campus.id && o.mode === resolvedMode
+  );
+  const historicalDataAvailable = campusOrders.length > 0;
 
-  const topCuisines = computeCuisineDemandScores(campus, db.students, db.mealWindows, db.historicalOrders, now);
+  const topCuisines = computeCuisineDemandScores(
+    campus,
+    db.students,
+    db.mealWindows,
+    db.historicalOrders,
+    now
+  );
   const highDemandPeriods = computeMealPeriods(activeOrUpcoming, campusOrders);
 
-  // Unique active participant IDs across live + upcoming windows
   const uniqueParticipantIds = new Set<string>();
   activeOrUpcoming.forEach((w) => w.participants.forEach((p) => uniqueParticipantIds.add(p.userId)));
 
-  // Real average delivery fee & savings from DeliveryCostModel
   const costBreakdowns = activeOrUpcoming.map((w) =>
     calculateWindowDeliveryCost(w, db.restaurants, campus, db.deliveryConfig)
   );
@@ -283,7 +319,6 @@ export function computeCampusDemandSummary(
         )
       : 0;
 
-  // Hostel cluster demand distribution
   const maxClusterParticipants = Math.max(
     1,
     ...campus.clusters.map((cl) =>
@@ -325,10 +360,13 @@ export function computeCampusDemandSummary(
 
   return {
     campusId: campus.id,
+    mode: resolvedMode,
     computedAt: now.toISOString(),
     modelType: 'rule-based-weighted',
-    modelDisclaimer:
-      'Transparent rule-based weighted scoring model (preferences 30%, active windows 35%, order history 20%, timing/occasion 15%). Not an ML model.',
+    modelDisclaimer: historicalDataAvailable
+      ? 'Transparent rule-based weighted scoring model (preferences 30%, active windows 35%, order history 20%, timing/occasion 15%). Not an ML model.'
+      : 'No historical orders exist for this campus yet. Scores are transparent rule-based estimates using only available preferences, active windows, and timing context (history contributes 0 pts).',
+    historicalDataAvailable,
     overallDemand: classifyDemandLevel(overallScore),
     overallScore,
     topCuisines,
@@ -336,18 +374,17 @@ export function computeCampusDemandSummary(
     activeWindowCount: liveWindows.length,
     upcomingWindowCount: upcomingWindows.length,
     totalActiveParticipants: uniqueParticipantIds.size,
-    totalCampusDemoStudents: campusStudents.length,
+    totalCampusStudents: campusStudents.length,
     averageEstimatedDeliveryFee,
     averageEstimatedSavings,
     clusterDistribution,
-    peakPeriodLabel: highDemandPeriods[0]?.label ?? 'Next Meal Slot',
+    peakPeriodLabel:
+      highDemandPeriods[0]?.predictedOrders > 0
+        ? highDemandPeriods[0].label
+        : 'Awaiting Window Activity',
   };
 }
 
-/**
- * Explainable recommendation scoring for a student against a specific Meal Window.
- * Every reason string is backed directly by actual state/data.
- */
 export function scoreWindowRecommendation(
   w: SmartMealWindow,
   user: User,
@@ -358,14 +395,12 @@ export function scoreWindowRecommendation(
   const prefs = user.preferences;
   const reasons: string[] = [];
 
-  // Cuisine match
   const cuisineOverlap = w.cuisines.filter((c) => prefs.preferredCuisines.includes(c));
   const cuisineScore =
     prefs.preferredCuisines.length > 0
       ? Math.min(40, Math.round((cuisineOverlap.length / Math.max(1, Math.min(2, prefs.preferredCuisines.length))) * 40))
       : 20;
 
-  // Budget fit based on actual menu items in this window
   const windowItems = menuItems.filter((item) => w.popularItems.includes(item.id));
   const affordableItems = windowItems.filter(
     (item) => item.price >= prefs.budgetRange[0] * 0.6 && item.price <= prefs.budgetRange[1]
@@ -373,18 +408,14 @@ export function scoreWindowRecommendation(
   const budgetFit = windowItems.length === 0 || affordableItems.length > 0;
   const budgetScore = budgetFit ? 25 : 5;
 
-  // Dietary fit
   const activeDietary = prefs.dietary.filter((d) => d !== 'None');
   const dietaryFit =
     activeDietary.length === 0 ||
     windowItems.some((item) =>
-      activeDietary.every((d) =>
-        d === 'Vegetarian' ? item.isVeg : item.dietary.includes(d)
-      )
+      activeDietary.every((d) => (d === 'Vegetarian' ? item.isVeg : item.dietary.includes(d)))
     );
   const dietaryScore = dietaryFit ? 15 : 0;
 
-  // Hostel cluster match
   const clusterMatch =
     w.hostelClusterIds.length === 0 || w.hostelClusterIds.includes(prefs.hostelClusterId);
   const clusterParticipants = w.participants.filter(
@@ -392,16 +423,16 @@ export function scoreWindowRecommendation(
   ).length;
   const clusterScore = clusterMatch ? 20 : 8;
 
-  // Build honest, data-backed explanation strings
   const campusClusterInterested = students.filter(
     (s) =>
       s.campusId === w.campusId &&
+      s.mode === w.mode &&
       cuisineOverlap.some((c) => s.preferences.preferredCuisines.includes(c))
   ).length;
 
   if (cuisineOverlap.length > 0 && campusClusterInterested > 0) {
     reasons.push(
-      `${campusClusterInterested} seeded students on your campus also prefer ${cuisineOverlap[0]}.`
+      `${campusClusterInterested} student${campusClusterInterested === 1 ? '' : 's'} on your campus also prefer ${cuisineOverlap[0]}.`
     );
   }
   if (budgetFit && affordableItems.length > 0) {
@@ -433,25 +464,23 @@ export function scoreWindowRecommendation(
   };
 }
 
-/**
- * Generates Restaurant Partner Forecasts from the EXACT same state & student participations.
- * Zero invented competitor numbers or fake historical percentages.
- */
 export function computeRestaurantForecast(
-  db: CampusPulseDatabase,
+  db: DemandDbInput,
   restaurantId: string,
   campusId: string,
   now: Date = new Date()
 ): RestaurantForecast {
   const restaurant = db.restaurants.find((r) => r.id === restaurantId);
+  const mode = restaurant?.mode;
   const relevantWindows = db.mealWindows.filter(
-    (w) => w.campusId === campusId && w.participatingRestaurants.includes(restaurantId)
+    (w) =>
+      w.campusId === campusId &&
+      (!mode || w.mode === mode) &&
+      w.participatingRestaurants.includes(restaurantId)
   );
   const activeWindows = relevantWindows.filter((w) => getWindowStatus(w, now.getTime()) !== 'expired');
 
-  // Actual joined participants across active windows referencing this restaurant
   const actualParticipants = activeWindows.reduce((sum, w) => sum + w.participants.length, 0);
-  // Attribute share proportional to number of participating restaurants in each window
   const actualAttributedParticipants = activeWindows.reduce((sum, w) => {
     const share = 1 / Math.max(1, w.participatingRestaurants.length);
     return sum + Math.round(w.participants.length * share);
@@ -463,23 +492,23 @@ export function computeRestaurantForecast(
     return sum + Math.round(val * share);
   }, 0);
 
-  // Average item price for this restaurant
   const restItems = db.menuItems.filter((item) => item.restaurantId === restaurantId);
   const avgPrice =
     restItems.length > 0
       ? Math.round(restItems.reduce((s, i) => s + i.price, 0) / restItems.length)
       : 200;
 
-  // Transparent rule-based forecast uplift from interested campus students + historical orders
   const interestedStudents = db.students.filter(
     (s) =>
       s.campusId === campusId &&
+      (!mode || s.mode === mode) &&
       restaurant &&
       s.preferences.preferredCuisines.some((c) => restaurant.cuisines.includes(c))
   ).length;
   const historicalCount = db.historicalOrders.filter(
-    (o) => o.campusId === campusId && o.restaurantId === restaurantId
+    (o) => o.campusId === campusId && (!mode || o.mode === mode) && o.restaurantId === restaurantId
   ).length;
+  const historicalDataAvailable = historicalCount > 0;
 
   const forecastedOrders = Math.max(
     actualAttributedParticipants,
@@ -489,7 +518,6 @@ export function computeRestaurantForecast(
     actualJoinedOrderValue +
     Math.max(0, forecastedOrders - actualAttributedParticipants) * avgPrice;
 
-  // Hourly demand bucketed from actual active windows + historical order hours
   const hours = [12, 13, 14, 17, 19, 20, 21];
   const hourlyDemand = hours.map((h) => {
     const winOrders = activeWindows
@@ -502,6 +530,7 @@ export function computeRestaurantForecast(
     const histOrders = db.historicalOrders.filter(
       (o) =>
         o.campusId === campusId &&
+        (!mode || o.mode === mode) &&
         o.restaurantId === restaurantId &&
         new Date(o.createdAt).getHours() === h
     ).length;
@@ -515,19 +544,18 @@ export function computeRestaurantForecast(
     };
   });
 
-  // Suggested batch prep quantities scaled to actual forecasted orders
   const popularItems = restItems.filter((i) => i.isPopular).slice(0, 3);
   const totalPop = Math.max(1, popularItems.length);
   const suggestedPrep = (popularItems.length > 0 ? popularItems : restItems.slice(0, 3)).map(
     (item, idx) => {
       const share = idx === 0 ? 0.45 : idx === 1 ? 0.35 : Math.max(0.2, 1 / totalPop);
-      const quantity = Math.max(2, Math.round(forecastedOrders * share));
+      const quantity = Math.max(1, Math.round(forecastedOrders * share));
       return {
         itemId: item.id,
         name: item.name,
         price: item.price,
         quantity,
-        basis: `${Math.round(share * 100)}% of ${forecastedOrders} forecasted orders`,
+        basis: `${Math.round(share * 100)}% of ${forecastedOrders} estimated orders`,
       };
     }
   );
@@ -543,6 +571,7 @@ export function computeRestaurantForecast(
     actualJoinedOrderValue,
     forecastedOrders,
     forecastedRevenue,
+    historicalDataAvailable,
     upcomingWindows: activeWindows.map((w) => ({
       windowId: w.id,
       title: w.title,
@@ -558,8 +587,9 @@ export function computeRestaurantForecast(
     hourlyDemand,
     suggestedPrep,
     isCommitted,
-    forecastNote:
-      'Forecast combines actual joined Smart Meal Window participants (real app state) with seeded preference & order-history signals (demo baseline).',
+    forecastNote: historicalDataAvailable
+      ? 'Forecast combines actual joined Meal Window participants with seeded/recorded preference and order-history signals.'
+      : 'No historical orders exist yet for this restaurant. Estimates rely only on active Meal Window participants and available student preferences.',
   };
 }
 

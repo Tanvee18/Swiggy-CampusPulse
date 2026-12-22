@@ -24,21 +24,34 @@ export default function RestaurantDemandPage() {
     getCurrentCampus,
     getRestaurantForecast,
     togglePrepCommitment,
+    updateRestaurant,
     isSyncing,
   } = useAppStore();
 
   const campus = getCurrentCampus();
+  const user = db?.currentUser;
   const campusRestaurants = useMemo(() => {
     if (!db || !campus) return [];
     return db.restaurants.filter((r) => r.campusIds.includes(campus.id));
   }, [db, campus]);
 
   const [selectedId, setSelectedId] = useState<string>('');
+  const [newItemName, setNewItemName] = useState('');
+  const [newItemPrice, setNewItemPrice] = useState('');
+  const [newItemVeg, setNewItemVeg] = useState(true);
+  const [partnerMsg, setPartnerMsg] = useState<string | null>(null);
 
-  if (!db || !campus || !demand) return null;
+  if (!db || !campus || !demand || !user) return null;
 
   const activeRestaurant =
-    campusRestaurants.find((r) => r.id === selectedId) ?? campusRestaurants[0];
+    user.role === 'restaurant_partner' && user.restaurantId
+      ? campusRestaurants.find((r) => r.id === user.restaurantId) ?? campusRestaurants[0]
+      : campusRestaurants.find((r) => r.id === selectedId) ?? campusRestaurants[0];
+  const canManageActive =
+    Boolean(activeRestaurant) &&
+    (user.role === 'campus_admin' ||
+      (user.role === 'restaurant_partner' &&
+        (activeRestaurant.id === user.restaurantId || activeRestaurant.ownerUserId === user.id)));
   const forecast = activeRestaurant ? getRestaurantForecast(activeRestaurant.id) : null;
 
   const maxHourOrders = Math.max(
@@ -259,28 +272,93 @@ export default function RestaurantDemandPage() {
             </div>
 
             <button
-              disabled={isSyncing}
-              onClick={() =>
-                togglePrepCommitment(
+              disabled={isSyncing || !canManageActive}
+              onClick={async () => {
+                const res = await togglePrepCommitment(
                   activeRestaurant.id,
-                  campus.id,
                   forecast.upcomingWindows[0]?.windowId ?? 'next-window',
                   forecast.suggestedPrep.map((i) => ({ itemId: i.itemId, quantity: i.quantity }))
-                )
-              }
+                );
+                setPartnerMsg(res.ok ? 'Prep schedule updated.' : res.error ?? 'Not authorized.');
+              }}
               className={cn(
-                'flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-sm font-bold transition disabled:opacity-60',
+                'flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-sm font-bold transition disabled:opacity-50',
                 forecast.isCommitted
                   ? 'bg-emerald-600 text-white'
                   : 'bg-[#FC8019] text-white hover:bg-[#E06B0A]'
               )}
             >
               <CheckCircle2 className="h-4 w-4" />
-              {forecast.isCommitted
+              {!canManageActive
+                ? 'Sign in as Owner Partner to Commit Prep'
+                : forecast.isCommitted
                 ? 'Batch Prep Committed (Saved)'
                 : 'Commit Batch Prep to Kitchen'}
             </button>
           </section>
+
+          {/* Owner Menu Management */}
+          {canManageActive && (
+            <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+              <h2 className="text-sm font-bold">Manage Restaurant Menu ({activeRestaurant.name})</h2>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <input
+                  type="text"
+                  value={newItemName}
+                  onChange={(e) => setNewItemName(e.target.value)}
+                  placeholder="New dish name"
+                  className="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs outline-none focus:border-[#FC8019]"
+                />
+                <input
+                  type="number"
+                  min={1}
+                  value={newItemPrice}
+                  onChange={(e) => setNewItemPrice(e.target.value)}
+                  placeholder="Price (INR)"
+                  className="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs outline-none focus:border-[#FC8019]"
+                />
+                <label className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs font-medium">
+                  <input
+                    type="checkbox"
+                    checked={newItemVeg}
+                    onChange={(e) => setNewItemVeg(e.target.checked)}
+                    className="accent-emerald-600"
+                  />
+                  Vegetarian
+                </label>
+              </div>
+              <button
+                type="button"
+                disabled={isSyncing || newItemName.trim().length < 2 || !Number(newItemPrice)}
+                onClick={async () => {
+                  const res = await updateRestaurant({
+                    restaurantId: activeRestaurant.id,
+                    newItem: {
+                      name: newItemName.trim(),
+                      price: Number(newItemPrice),
+                      isVeg: newItemVeg,
+                      cuisine: activeRestaurant.cuisines[0],
+                    },
+                  });
+                  if (res.ok) {
+                    setNewItemName('');
+                    setNewItemPrice('');
+                    setPartnerMsg('Menu item added successfully.');
+                  } else {
+                    setPartnerMsg(res.error ?? 'Failed to add menu item.');
+                  }
+                }}
+                className="rounded-xl bg-[#FC8019] px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
+              >
+                Add Menu Item
+              </button>
+              {partnerMsg && (
+                <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                  {partnerMsg}
+                </p>
+              )}
+            </section>
+          )}
         </motion.div>
       )}
     </div>

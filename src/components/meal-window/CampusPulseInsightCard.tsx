@@ -50,7 +50,7 @@ export function CampusPulseInsightCard({
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-sm font-bold tracking-tight text-[#C85600] dark:text-orange-300">
-                CampusPulse Demand Insight
+                CampusCrave Demand Insight
               </h2>
               {recommendation && (
                 <span className="rounded-full bg-[#FC8019]/15 px-2 py-0.5 text-[10px] font-bold text-[#E0531F] dark:text-orange-200">

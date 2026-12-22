@@ -1,7 +1,10 @@
 /**
- * Centralized type definitions for Swiggy CampusPulse
- * Shared across backend API, demand engine, delivery model, and UI.
+ * Centralized type definitions for Swiggy CampusCrave
+ * Multi-tenant, dual-mode (Demo + Manual) schema shared across API, engines, and UI.
  */
+
+export type AppMode = 'demo' | 'manual';
+export type UserRole = 'student' | 'restaurant_partner' | 'campus_admin';
 
 export type Cuisine =
   | 'North Indian'
@@ -37,7 +40,6 @@ export type HostelCluster = {
   zone: string;
   distanceFromGateKm: number;
   studentCapacity: number;
-  // Normalized coordinates (0-100) for simulated campus map
   mapX: number;
   mapY: number;
 };
@@ -49,28 +51,33 @@ export type Campus = {
   location: string;
   studentCount: number;
   timezone: string;
-  occasionNote?: string; // e.g., "Mid-sem exam week"
+  occasionNote?: string;
+  departments?: string[];
   clusters: HostelCluster[];
+  mode: AppMode;
+  createdByUserId?: string;
 };
 
 export type Restaurant = {
   id: string;
   name: string;
   campusIds: string[];
+  ownerUserId?: string;
   image: string;
   cuisines: Cuisine[];
   rating: number;
   reviewCount: number;
   avgPrepMinutes: number;
-  distanceToCampusKm: Record<string, number>; // campusId -> km
+  distanceToCampusKm: Record<string, number>;
   baseDeliveryFee: number;
   perKmRate: number;
   minOrder: number;
-  maxBatchCapacity: number; // orders a single rider trip can carry
+  maxBatchCapacity: number;
   isOpen: boolean;
   tags: string[];
   location: string;
-  dataSource: 'demo' | 'mcp';
+  mode: AppMode;
+  dataSource: 'demo' | 'manual' | 'mcp';
 };
 
 export type MenuItem = {
@@ -87,6 +94,7 @@ export type MenuItem = {
   isVeg: boolean;
   isPopular: boolean;
   tags: string[];
+  mode: AppMode;
 };
 
 export type WindowParticipant = {
@@ -95,20 +103,20 @@ export type WindowParticipant = {
   hostelClusterId: string;
   hostelName: string;
   avatar?: string;
-  joinedAt: string; // ISO string
+  joinedAt: string;
   estimatedOrderValue: number;
   selectedCuisines: Cuisine[];
   dietary: Dietary[];
 };
 
 export type DeliveryCostConfig = {
-  baseDispatchFee: number; // INR fixed rider dispatch cost
-  perKmRate: number; // INR per km
-  perOrderHandlingFee: number; // INR packaging/drop handling per order
-  clusterDiscountFactor: number; // 0-0.35 discount when same hostel cluster
-  riderBatchCapacity: number; // max orders per batched rider trip
-  platformFeePerOrder: number; // INR
-  minCoordinatedFeePerStudent: number; // safety floor
+  baseDispatchFee: number;
+  perKmRate: number;
+  perOrderHandlingFee: number;
+  clusterDiscountFactor: number;
+  riderBatchCapacity: number;
+  platformFeePerOrder: number;
+  minCoordinatedFeePerStudent: number;
 };
 
 export type DeliveryCostBreakdown = {
@@ -129,11 +137,12 @@ export type DeliveryCostBreakdown = {
 export type SmartMealWindow = {
   id: string;
   campusId: string;
-  hostelClusterIds: string[]; // target delivery clusters (empty = all campus)
+  mode: AppMode;
+  hostelClusterIds: string[];
   title: string;
   description: string;
-  startTime: string; // ISO string
-  endTime: string; // ISO string
+  startTime: string;
+  endTime: string;
   participatingRestaurants: string[];
   popularItems: string[];
   participants: WindowParticipant[];
@@ -141,6 +150,7 @@ export type SmartMealWindow = {
   maxParticipants: number;
   cuisines: Cuisine[];
   tags: string[];
+  createdByUserId?: string;
   createdBy?: string;
   isPrivate: boolean;
   inviteCode?: string;
@@ -148,7 +158,7 @@ export type SmartMealWindow = {
 };
 
 export type UserPreferences = {
-  budgetRange: [number, number]; // [min, max] in INR
+  budgetRange: [number, number];
   preferredCuisines: Cuisine[];
   spiceLevel: SpiceLevel;
   dietary: Dietary[];
@@ -162,13 +172,43 @@ export type HistoricalOrder = {
   id: string;
   userId: string;
   campusId: string;
+  mode: AppMode;
   hostelClusterId: string;
   restaurantId: string;
   windowId?: string;
   items: { itemId: string; cuisine: Cuisine; price: number; quantity: number }[];
   totalAmount: number;
   deliveryFee: number;
-  createdAt: string; // ISO string
+  createdAt: string;
+};
+
+/**
+ * Persistent authenticated account stored server-side.
+ * NEVER send `passwordHash` to clients — always use `SafeUser`.
+ */
+export type UserAccount = {
+  id: string;
+  name: string;
+  email: string;
+  passwordHash: string; // scrypt:<saltHex>:<hashHex>
+  role: UserRole;
+  campusId: string;
+  mode: AppMode;
+  restaurantId?: string; // Owned restaurant ID for restaurant_partner
+  avatar?: string;
+  preferences: UserPreferences;
+  savedItems: string[];
+  isDemoSeed: boolean;
+  createdAt: string;
+};
+
+export type SafeUser = Omit<UserAccount, 'passwordHash'>;
+
+export type SessionRecord = {
+  tokenHash: string; // SHA-256 hex digest of cookie token
+  userId: string;
+  createdAt: string;
+  expiresAt: string;
 };
 
 export type StudentProfile = {
@@ -177,6 +217,7 @@ export type StudentProfile = {
   email: string;
   avatar?: string;
   campusId: string;
+  mode: AppMode;
   hostelClusterId: string;
   preferences: Omit<
     UserPreferences,
@@ -185,26 +226,19 @@ export type StudentProfile = {
   isDemoSeed: boolean;
 };
 
-export type User = {
-  id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-  campusId: string;
-  preferences: UserPreferences;
-  savedItems: string[];
-};
+export type User = SafeUser;
 
 export type DemandFactor = {
   label: string;
-  weight: number; // 0-1
+  weight: number;
   rawSignal: string;
-  contribution: number; // 0-100 points contributed
+  contribution: number;
+  isAvailable?: boolean;
 };
 
 export type CuisineDemandScore = {
   cuisine: Cuisine;
-  score: number; // 0-100 normalized
+  score: number;
   interestedStudents: number;
   activeParticipants: number;
   historicalOrders: number;
@@ -234,9 +268,11 @@ export type ClusterDemandBreakdown = {
 
 export type CampusDemandSummary = {
   campusId: string;
+  mode: AppMode;
   computedAt: string;
   modelType: 'rule-based-weighted';
   modelDisclaimer: string;
+  historicalDataAvailable: boolean;
   overallDemand: 'low' | 'medium' | 'high' | 'very_high';
   overallScore: number;
   topCuisines: CuisineDemandScore[];
@@ -244,7 +280,7 @@ export type CampusDemandSummary = {
   activeWindowCount: number;
   upcomingWindowCount: number;
   totalActiveParticipants: number;
-  totalCampusDemoStudents: number;
+  totalCampusStudents: number;
   averageEstimatedDeliveryFee: number;
   averageEstimatedSavings: number;
   clusterDistribution: ClusterDemandBreakdown[];
@@ -253,7 +289,7 @@ export type CampusDemandSummary = {
 
 export type WindowRecommendation = {
   windowId: string;
-  matchScore: number; // 0-100
+  matchScore: number;
   reasons: string[];
   budgetFit: boolean;
   cuisineOverlap: Cuisine[];
@@ -264,7 +300,9 @@ export type WindowRecommendation = {
 export type RestaurantPrepCommitment = {
   restaurantId: string;
   campusId: string;
+  mode: AppMode;
   windowId: string;
+  committedByUserId?: string;
   committedAt: string;
   batchQuantities: { itemId: string; quantity: number }[];
 };
@@ -276,6 +314,7 @@ export type RestaurantForecast = {
   actualJoinedOrderValue: number;
   forecastedOrders: number;
   forecastedRevenue: number;
+  historicalDataAvailable: boolean;
   upcomingWindows: {
     windowId: string;
     title: string;
@@ -294,15 +333,33 @@ export type RestaurantForecast = {
 export type CampusPulseDatabase = {
   version: number;
   seededAt: string;
-  isDemoData: true;
   deliveryConfig: DeliveryCostConfig;
   campuses: Campus[];
   restaurants: Restaurant[];
   menuItems: MenuItem[];
   students: StudentProfile[];
-  currentUser: User;
+  users: UserAccount[];
+  sessions: SessionRecord[];
   mealWindows: SmartMealWindow[];
   historicalOrders: HistoricalOrder[];
+  prepCommitments: RestaurantPrepCommitment[];
+};
+
+/**
+ * Sanitized slice of DB returned to an authenticated user (scoped to their campus & mode).
+ */
+export type ClientDatabaseView = {
+  version: number;
+  mode: AppMode;
+  isDemoData: boolean;
+  deliveryConfig: DeliveryCostConfig;
+  campuses: Campus[]; // Only campuses in user's mode
+  restaurants: Restaurant[]; // Only restaurants in user's campus & mode
+  menuItems: MenuItem[];
+  students: StudentProfile[]; // Scoped to user's campus & mode
+  currentUser: SafeUser;
+  mealWindows: SmartMealWindow[]; // Scoped to user's campus & mode
+  historicalOrders: HistoricalOrder[]; // Scoped to user's campus & mode
   prepCommitments: RestaurantPrepCommitment[];
 };
 
@@ -310,7 +367,8 @@ export type McpIntegrationStatus = {
   configured: boolean;
   live: boolean;
   provider: 'swiggy-mcp';
-  activeDataSource: 'demo' | 'mcp';
+  activeDataSource: 'demo' | 'manual' | 'mcp';
   message: string;
+  missingRequirements: string[];
   checkedAt: string;
 };

@@ -114,7 +114,7 @@ export default function JoinWindowPage() {
   };
 
   const handleShare = () => {
-    const shareText = `Join "${windowData.title}" on Swiggy CampusPulse — Estimated Coordinated Delivery Cost ${formatPrice(
+    const shareText = `Join "${windowData.title}" on Swiggy CampusCrave — Estimated Coordinated Delivery Cost ${formatPrice(
       liveCost?.coordinatedEstimatedFee ?? 0
     )} (Estimated Savings per Student: ${formatPrice(savings)}). Prototype estimate.`;
     navigator.clipboard?.writeText(shareText);

@@ -1,6 +1,6 @@
 import { MenuItem, Cuisine, SpiceLevel, Dietary } from '@/types';
 
-export const menuItems: MenuItem[] = [
+export const menuItems: Omit<MenuItem, 'mode'>[] = [
   // Biryani Bliss
   {
     id: 'bb-chicken-biryani',
@@ -445,22 +445,24 @@ export const menuItems: MenuItem[] = [
   },
 ];
 
-export const getMenuItemById = (id: string): MenuItem | undefined => {
+type SeedMenuItem = Omit<MenuItem, 'mode'>;
+
+export const getMenuItemById = (id: string): SeedMenuItem | undefined => {
   return menuItems.find(item => item.id === id);
 };
 
-export const getMenuItemsByRestaurant = (restaurantId: string): MenuItem[] => {
+export const getMenuItemsByRestaurant = (restaurantId: string): SeedMenuItem[] => {
   return menuItems.filter(item => item.restaurantId === restaurantId);
 };
 
-export const getMenuItemsByIds = (ids: string[]): MenuItem[] => {
+export const getMenuItemsByIds = (ids: string[]): SeedMenuItem[] => {
   return menuItems.filter(item => ids.includes(item.id));
 };
 
-export const getPopularItems = (): MenuItem[] => {
+export const getPopularItems = (): SeedMenuItem[] => {
   return menuItems.filter(item => item.isPopular);
 };
 
-export const getItemsByCuisine = (cuisine: Cuisine): MenuItem[] => {
+export const getItemsByCuisine = (cuisine: Cuisine): SeedMenuItem[] => {
   return menuItems.filter(item => item.cuisine === cuisine);
 };

@@ -63,11 +63,11 @@ export function DemandPulseHero({ campus, demand }: DemandPulseHeroProps) {
           <h1 className="text-xl font-bold leading-snug tracking-tight sm:text-2xl">
             {meta.label} for <span className="text-[#FF9D4D]">{topTwo}</span>
           </h1>
-          <p className="mt-1 text-sm text-zinc-300">
+            <p className="mt-1 text-sm text-zinc-300">
             Peak window: <span className="font-semibold text-white">{demand.peakPeriodLabel}</span>
             {campus.occasionNote ? ` · Context: ${campus.occasionNote}` : ''}. Computed from{' '}
             {demand.totalActiveParticipants} unique active participants and{' '}
-            {demand.totalCampusDemoStudents} seeded {campus.shortName} profiles.
+            {demand.totalCampusStudents} registered {campus.shortName} profiles.
           </p>
         </div>
 
@@ -84,7 +84,9 @@ export function DemandPulseHero({ campus, demand }: DemandPulseHeroProps) {
                   <p className="font-semibold text-orange-200">
                     Transparent Factor Breakdown · {topCuisineObj.cuisine} ({topCuisineObj.score}/100)
                   </p>
-                  <span className="text-[10px] text-zinc-400">Rule-based, not ML</span>
+                  <span className="text-[10px] text-zinc-400">
+                    {demand.historicalDataAvailable ? 'Rule-based, not ML' : 'No history yet · Estimate'}
+                  </span>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   {topCuisineObj.factors.map((f) => (

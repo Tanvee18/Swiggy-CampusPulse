@@ -272,81 +272,83 @@ export default function ProfilePage() {
         </section>
       )}
 
-      {/* Prominent Demo Controls & Confirmed Reset */}
-      <section className="rounded-2xl border border-amber-500/35 bg-amber-500/5 p-4 space-y-3">
-        <div className="flex items-start gap-2.5">
-          <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
-          <div>
-            <h2 className="text-sm font-bold">Reset Demo Database to Seeded State</h2>
-            <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">
-              Reset all demonstration data to its original seeded state before starting a new demo.
-              This affects only shared local demonstration data (no real production data is touched).
-            </p>
-          </div>
-        </div>
-
-        {resetStatus === 'success' && (
-          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-            {resetMessage}
-          </div>
-        )}
-        {resetStatus === 'error' && (
-          <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-semibold text-red-700 dark:text-red-300">
-            {resetMessage}
-          </div>
-        )}
-
-        {confirmingReset ? (
-          <div className="space-y-2 rounded-xl border border-red-500/30 bg-[var(--card)] p-3">
-            <p className="text-xs font-semibold text-red-600 dark:text-red-400">
-              Confirm reset? All joined windows, custom slots, preferences, and prep commitments in
-              the shared demo database will revert to the seeded baseline.
-            </p>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                disabled={resetStatus === 'resetting'}
-                onClick={async () => {
-                  setResetStatus('resetting');
-                  setResetMessage('');
-                  try {
-                    await resetDemoData();
-                    setResetStatus('success');
-                    setResetMessage('Shared demo database successfully reset to seeded state.');
-                    setConfirmingReset(false);
-                    flashSaved();
-                  } catch {
-                    setResetStatus('error');
-                    setResetMessage('Failed to reset demonstration database. Please try again.');
-                  }
-                }}
-                className="flex-1 rounded-xl bg-red-600 py-2 text-xs font-bold text-white transition hover:bg-red-700 disabled:opacity-60"
-              >
-                {resetStatus === 'resetting' ? 'Resetting...' : 'Confirm Reset'}
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmingReset(false)}
-                className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--muted)] py-2 text-xs font-bold transition hover:border-[var(--foreground)]/40"
-              >
-                Cancel
-              </button>
+      {/* Prominent Demo Controls & Confirmed Reset (Demo Admins Only) */}
+      {user.role === 'campus_admin' && user.mode === 'demo' && (
+        <section className="rounded-2xl border border-amber-500/35 bg-amber-500/5 p-4 space-y-3">
+          <div className="flex items-start gap-2.5">
+            <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+            <div>
+              <h2 className="text-sm font-bold">Reset Demo Database to Seeded State</h2>
+              <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">
+                Reset all demonstration data to its original seeded state before starting a new demo.
+                Authorized Demo Administrators only — Manual Mode data is never modified.
+              </p>
             </div>
           </div>
-        ) : (
-          <button
-            type="button"
-            onClick={() => {
-              setResetStatus('idle');
-              setConfirmingReset(true);
-            }}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-[var(--card)] py-2.5 text-xs font-bold text-amber-700 dark:text-amber-300 transition hover:border-red-400 hover:text-red-500"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            Reset Demo Database to Seeded State
-          </button>
-        )}
-      </section>
+
+          {resetStatus === 'success' && (
+            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+              {resetMessage}
+            </div>
+          )}
+          {resetStatus === 'error' && (
+            <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-semibold text-red-700 dark:text-red-300">
+              {resetMessage}
+            </div>
+          )}
+
+          {confirmingReset ? (
+            <div className="space-y-2 rounded-xl border border-red-500/30 bg-[var(--card)] p-3">
+              <p className="text-xs font-semibold text-red-600 dark:text-red-400">
+                Confirm reset? All Demo Mode joined windows, custom slots, and prep commitments will
+                revert to the seeded baseline. Manual Mode records remain intact.
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={resetStatus === 'resetting'}
+                  onClick={async () => {
+                    setResetStatus('resetting');
+                    setResetMessage('');
+                    try {
+                      await resetDemoData();
+                      setResetStatus('success');
+                      setResetMessage('Demo Mode database successfully reset to seeded state.');
+                      setConfirmingReset(false);
+                      flashSaved();
+                    } catch {
+                      setResetStatus('error');
+                      setResetMessage('Failed to reset demonstration database. Please try again.');
+                    }
+                  }}
+                  className="flex-1 rounded-xl bg-red-600 py-2 text-xs font-bold text-white transition hover:bg-red-700 disabled:opacity-60"
+                >
+                  {resetStatus === 'resetting' ? 'Resetting...' : 'Confirm Reset'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmingReset(false)}
+                  className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--muted)] py-2 text-xs font-bold transition hover:border-[var(--foreground)]/40"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setResetStatus('idle');
+                setConfirmingReset(true);
+              }}
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-[var(--card)] py-2.5 text-xs font-bold text-amber-700 dark:text-amber-300 transition hover:border-red-400 hover:text-red-500"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Reset Demo Database to Seeded State
+            </button>
+          )}
+        </section>
+      )}
     </div>
   );
 }

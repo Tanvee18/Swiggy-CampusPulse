@@ -4,9 +4,9 @@ import './globals.css';
 import { AppShell } from '@/components/layout/AppShell';
 
 export const metadata: Metadata = {
-  title: 'Swiggy CampusPulse — AI Demand Intelligence & Smart Meal Windows',
+  title: 'Swiggy CampusCrave — Demand Intelligence & Smart Meal Windows',
   description:
-    'Predict campus food demand and join Smart Meal Windows to slash delivery fees with fellow students.',
+    'Transparent campus food demand intelligence and coordinated Smart Meal Windows for students, restaurants, and campus administrators.',
 };
 
 export default function RootLayout({

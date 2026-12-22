@@ -1,66 +1,93 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { readDb, writeDb } from '@/lib/db';
+import { writeDb } from '@/lib/db';
+import { getAuthenticatedContext } from '@/lib/auth';
+import { buildScopedClientView } from '@/lib/scope';
 import { computeCampusDemandSummary } from '@/lib/demand-engine';
 
 export async function PATCH(request: NextRequest) {
   try {
+    const ctx = await getAuthenticatedContext();
+    if (!ctx) {
+      return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+    }
+    const { db, user } = ctx;
     const body = await request.json();
-    const db = await readDb();
 
-    if (typeof body.campusId === 'string') {
-      const campus = db.campuses.find((c) => c.id === body.campusId);
-      if (!campus) {
-        return NextResponse.json({ error: 'Invalid campus ID.' }, { status: 400 });
+    // Note: Role and mode can NEVER be changed by the client.
+    // Campus switching is allowed only within Demo Mode (to explore demo campuses);
+    // Manual Mode users remain strictly isolated to their registered campus.
+    if (typeof body.campusId === 'string' && body.campusId !== user.campusId) {
+      if (user.mode !== 'demo') {
+        return NextResponse.json(
+          { error: 'Forbidden: Manual Mode users cannot switch to another campus.' },
+          { status: 403 }
+        );
       }
-      db.currentUser.campusId = campus.id;
-      // Ensure hostel cluster belongs to selected campus
+      const campus = db.campuses.find((c) => c.id === body.campusId && c.mode === 'demo');
+      if (!campus) {
+        return NextResponse.json({ error: 'Invalid demo campus ID.' }, { status: 400 });
+      }
+      user.campusId = campus.id;
       const hasCluster = campus.clusters.some(
-        (cl) => cl.id === db.currentUser.preferences.hostelClusterId
+        (cl) => cl.id === user.preferences.hostelClusterId
       );
       if (!hasCluster && campus.clusters.length > 0) {
-        db.currentUser.preferences.hostelClusterId = campus.clusters[0].id;
-        db.currentUser.preferences.hostelLocation = `${campus.clusters[0].name}, ${campus.name}`;
+        user.preferences.hostelClusterId = campus.clusters[0].id;
+        user.preferences.hostelLocation = `${campus.clusters[0].name}, ${campus.name}`;
       }
     }
 
     if (body.preferences && typeof body.preferences === 'object') {
       const prefs = body.preferences;
-      if (typeof prefs.hostelClusterId === 'string') {
-        const activeCampus =
-          db.campuses.find((c) => c.id === db.currentUser.campusId) ?? db.campuses[0];
+      const activeCampus = db.campuses.find(
+        (c) => c.id === user.campusId && c.mode === user.mode
+      );
+
+      if (typeof prefs.hostelClusterId === 'string' && activeCampus) {
         const cluster = activeCampus.clusters.find((cl) => cl.id === prefs.hostelClusterId);
         if (cluster) {
-          db.currentUser.preferences.hostelClusterId = cluster.id;
-          db.currentUser.preferences.hostelLocation = `${cluster.name}, ${activeCampus.name}`;
+          user.preferences.hostelClusterId = cluster.id;
+          user.preferences.hostelLocation = `${cluster.name}, ${activeCampus.name}`;
         }
       }
       if (Array.isArray(prefs.budgetRange) && prefs.budgetRange.length === 2) {
         const min = Math.max(50, Number(prefs.budgetRange[0]));
         const max = Math.max(min, Number(prefs.budgetRange[1]));
-        db.currentUser.preferences.budgetRange = [min, max];
+        user.preferences.budgetRange = [min, max];
       }
       if (Array.isArray(prefs.preferredCuisines)) {
-        db.currentUser.preferences.preferredCuisines = prefs.preferredCuisines;
+        user.preferences.preferredCuisines = prefs.preferredCuisines;
       }
       if (typeof prefs.spiceLevel === 'string') {
-        db.currentUser.preferences.spiceLevel = prefs.spiceLevel;
+        user.preferences.spiceLevel = prefs.spiceLevel;
       }
       if (Array.isArray(prefs.dietary)) {
-        db.currentUser.preferences.dietary = prefs.dietary;
+        user.preferences.dietary = prefs.dietary;
       }
       if (typeof prefs.notificationsEnabled === 'boolean') {
-        db.currentUser.preferences.notificationsEnabled = prefs.notificationsEnabled;
+        user.preferences.notificationsEnabled = prefs.notificationsEnabled;
       }
       if (typeof prefs.darkMode === 'boolean') {
-        db.currentUser.preferences.darkMode = prefs.darkMode;
+        user.preferences.darkMode = prefs.darkMode;
+      }
+
+      // Sync student profile record for demand calculations
+      const st = db.students.find((s) => s.id === user.id);
+      if (st) {
+        st.campusId = user.campusId;
+        st.hostelClusterId = user.preferences.hostelClusterId;
+        st.preferences.budgetRange = user.preferences.budgetRange;
+        st.preferences.preferredCuisines = user.preferences.preferredCuisines;
+        st.preferences.spiceLevel = user.preferences.spiceLevel;
+        st.preferences.dietary = user.preferences.dietary;
       }
     }
 
     await writeDb(db);
 
     return NextResponse.json({
-      db,
-      demand: computeCampusDemandSummary(db, db.currentUser.campusId),
+      db: buildScopedClientView(db, user),
+      demand: computeCampusDemandSummary(db, user.campusId, user.mode),
     });
   } catch (err) {
     console.error('PATCH /api/preferences failed:', err);

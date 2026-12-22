@@ -3,56 +3,58 @@ import type { McpIntegrationStatus, MenuItem, Restaurant } from '@/types';
 /**
  * Swiggy MCP Integration Layer (Clean Adapter with Documented Placeholders)
  *
- * IMPORTANT HONESTY NOTE:
- * No Swiggy MCP server credentials, endpoint URLs, or live MCP tools are available
- * in this development environment. Therefore this adapter:
- *   1. Does NOT invent MCP endpoints or tool names.
- *   2. Does NOT fabricate live API responses.
- *   3. Gracefully falls back to the clearly labelled seeded demonstration dataset.
- *
- * To connect a real Swiggy MCP server later:
- *   - Set `SWIGGY_MCP_SERVER_URL` and `SWIGGY_MCP_API_KEY` in server-side `.env.local`
- *     (never expose credentials in `NEXT_PUBLIC_*` frontend variables).
- *   - Replace the fallback branch inside `discoverRestaurantsViaMcp` / `fetchMenuViaMcp`
- *     with calls to the official verified Swiggy MCP client tools.
+ * STATUS: OFFLINE / FALLBACK ACTIVE
+ * - Implemented: Status introspection, graceful fallback interface for restaurant
+ *   discovery and menu lookup.
+ * - Not live: No Swiggy MCP server URL, API credentials, or verified MCP tool names
+ *   are available in this environment. No endpoints or responses are fabricated.
  */
 
-export function getSwiggyMcpStatus(): McpIntegrationStatus {
+export function getSwiggyMcpStatus(
+  activeMode: 'demo' | 'manual' = 'demo'
+): McpIntegrationStatus {
   const serverUrl = process.env.SWIGGY_MCP_SERVER_URL;
   const apiKey = process.env.SWIGGY_MCP_API_KEY;
   const configured = Boolean(serverUrl && apiKey);
 
+  const missingRequirements: string[] = [];
+  if (!serverUrl) missingRequirements.push('SWIGGY_MCP_SERVER_URL env variable');
+  if (!apiKey) missingRequirements.push('SWIGGY_MCP_API_KEY env variable');
+  missingRequirements.push('Verified Swiggy MCP client tool names and schema bindings');
+
   return {
     configured,
-    live: false, // Becomes true only after a verified live MCP handshake succeeds
+    live: false,
     provider: 'swiggy-mcp',
-    activeDataSource: 'demo',
+    activeDataSource: activeMode,
     message: configured
-      ? 'MCP environment variables detected, but no verified Swiggy MCP client is wired in this prototype. Falling back to seeded demo data.'
-      : 'Swiggy MCP credentials are not configured in this environment. Using clearly labelled seeded demonstration data.',
+      ? 'MCP env variables detected, but no verified Swiggy MCP client handshake is implemented yet. Falling back safely to local data.'
+      : `Swiggy MCP is offline (missing credentials/endpoint). CampusCrave is using ${
+          activeMode === 'demo' ? 'seeded Demo Mode data' : 'your Manual Mode campus data'
+        }.`,
+    missingRequirements,
     checkedAt: new Date().toISOString(),
   };
 }
 
 export async function discoverRestaurantsViaMcp(
   _campusId: string,
-  fallbackRestaurants: Restaurant[]
+  fallbackRestaurants: Restaurant[],
+  activeMode: 'demo' | 'manual' = 'demo'
 ): Promise<{ restaurants: Restaurant[]; status: McpIntegrationStatus }> {
-  const status = getSwiggyMcpStatus();
-  // Graceful fallback until official MCP tool names and credentials are supplied.
   return {
     restaurants: fallbackRestaurants,
-    status,
+    status: getSwiggyMcpStatus(activeMode),
   };
 }
 
 export async function fetchMenuViaMcp(
   restaurantId: string,
-  fallbackItems: MenuItem[]
+  fallbackItems: MenuItem[],
+  activeMode: 'demo' | 'manual' = 'demo'
 ): Promise<{ items: MenuItem[]; status: McpIntegrationStatus }> {
-  const status = getSwiggyMcpStatus();
   return {
     items: fallbackItems.filter((item) => item.restaurantId === restaurantId),
-    status,
+    status: getSwiggyMcpStatus(activeMode),
   };
 }
