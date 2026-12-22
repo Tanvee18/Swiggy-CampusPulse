@@ -1,121 +1,137 @@
-# CampusCrave
-
-**Swiggy Food for Thought 2.0 Prototype** — Transparent campus food demand intelligence and coordinated **Smart Meal Windows** for students, restaurant partners, and campus administrators.
-
-## Features
-- **Product Rename**: Fully rebranded user-facing UI and documentation to **CampusCrave** (internal file/DB path `data/campuspulse-db.json` retained for backward compatibility).
-- **Secure Authentication & Multi-Tenant Roles**:
-  - Password hashing via Node.js `crypto.scrypt` with random per-user salts and `timingSafeEqual` verification.
-  - Server-managed `HttpOnly` `SameSite=Lax` sessions storing only SHA-256 token hashes.
-  - Server-enforced roles: **Student**, **Restaurant Partner**, **Campus Administrator**.
-- **Dual Modes**:
-  - **Demo Mode**: Pre-seeded **Amrita Vishwa Vidyapeetham, Chennai** (default) plus IIT Madras, SRM Chennai, and VIT Vellore with hostels, restaurants, windows, and historical orders.
-  - **Manual Mode**: Campus Administrators register and configure their own campus (name, location, hostels, departments) with **zero fabricated historical orders**.
-- **Transparent Demand Engine** (`src/lib/demand-engine.ts`):
-  - Weighted rule-based scoring (30% student preferences, 35% active window participation, 20% historical orders, 15% meal timing & campus context).
-  - Safely handles missing historical data by reporting `historicalDataAvailable: false` and contributing `0 pts` rather than inventing history.
-- **Delivery Cost Estimation** (`src/lib/delivery-cost.ts`):
-  - Configurable prototype estimator computing **Estimated Individual Delivery Cost**, **Estimated Coordinated Delivery Cost**, **Estimated Savings per Student**, **Estimated Total Batch Savings**, and rider trips reduced.
-- **Swiggy MCP Integration Adapter** (`src/lib/swiggy-mcp.ts`):
-  - Clean fallback interface clearly marked **offline** when MCP credentials/endpoints are not configured.
-
 # CampusCrave 🍱
+
 ### Predict Campus Food Demand. Coordinate Orders. Make Campus Dining Smarter.
 
-**CampusCrave** is an AI-powered campus food demand intelligence and coordinated ordering prototype designed to improve how college students discover, organize, and access food.
+**CampusCrave** is a prototype concept for **Swiggy Food for Thought 2.0**. It explores a campus-focused food demand intelligence and coordinated ordering experience for students, restaurant partners, and campus administrators.
 
-Instead of treating every student order as an isolated transaction, CampusCrave introduces **Meal Windows** — coordinated ordering sessions that bring students with similar food preferences and delivery needs together.
-
-By combining campus-level demand signals, student preferences, participation trends, and restaurant preparation capacity, CampusCrave demonstrates how food demand can be organized more intelligently.
+Instead of treating every student order as an isolated transaction, CampusCrave introduces **Smart Meal Windows**: coordinated ordering sessions that bring students with similar food preferences and delivery needs together.
 
 > **Core idea:** Don't just deliver food. Predict and coordinate the demand for food.
 
+---
 
+## The Problem
 
-## 🚀 The Problem
+College students often face several food-ordering challenges:
 
-College students often face a set of food-ordering challenges:
-
-- Delivery costs can make small individual orders less economical.
-- Students living in different hostels and PGs may order separately despite having similar needs.
+- Delivery fees can make small individual orders less economical.
+- Students in nearby hostels and PGs may order separately despite having similar needs.
 - Restaurants may have limited visibility into upcoming campus demand.
-- Individual ordering patterns can make it harder to coordinate preparation and fulfilment efficiently.
+- Fragmented orders can make preparation and fulfilment harder to coordinate.
 
-Traditional food-ordering platforms primarily respond to orders as they arrive. CampusCrave explores a complementary approach: **understanding and coordinating demand before orders become fragmented individual transactions.**
+CampusCrave explores a complementary approach: understanding and coordinating demand before it becomes fragmented into individual transactions.
 
-## 💡 Our Solution: CampusCrave
+## The CampusCrave Solution
 
-CampusCrave introduces a campus-focused demand intelligence layer with a collective ordering concept called **Meal Windows**.
+A **Meal Window** is a shared ordering session that students can join based on food preferences, campus location, budget, and participation thresholds.
 
-A Meal Window allows students to join a shared ordering session based on food preferences, campus location, budget, and participation thresholds.
-
-The platform estimates how coordinated participation could improve delivery economics while giving restaurants a clearer view of potential demand.
+The prototype estimates how coordinated participation could affect delivery economics and gives restaurant partners visibility into potential demand and preparation commitments.
 
 ### How it works
 
-1. **Understand campus demand** – Analyze student preferences, active Meal Windows, historical order signals, and meal-time context.
-2. **Discover food opportunities** – Explore campus clusters, nearby restaurants, cuisines, and active Meal Windows.
-3. **Create or join a Meal Window** – Students create a group ordering session or join an existing one.
-4. **Coordinate participation** – Track participants, preferences, and progress toward the session threshold.
-5. **Estimate delivery efficiency** – Compare estimated individual and coordinated delivery costs.
-6. **Support restaurant preparation** – Provide demand insights and preparation commitments through the restaurant dashboard.
+1. **Understand campus demand** — use available student preferences, active Meal Windows, historical order signals, and meal-time context.
+2. **Discover food opportunities** — explore campus clusters, restaurants, cuisines, and active Meal Windows.
+3. **Create or join a Meal Window** — students create a coordinated session or join an existing one.
+4. **Coordinate participation** — track participants, preferences, and progress toward the session threshold.
+5. **Estimate delivery efficiency** — compare estimated individual and coordinated delivery costs.
+6. **Support restaurant preparation** — provide demand insights and preparation commitments through the restaurant dashboard.
 
+---
 
+## Key Features
 
-## ✨ Key Features
-
-### 1. Campus Demand Intelligence
+### Campus Demand Intelligence
 - Weighted demand scoring based on multiple campus signals.
 - Cuisine-level demand insights.
-- Transparent factor breakdowns.
-- Demand contribution and signal explanations.
+- Transparent factor breakdowns and explanations.
+- Clear indication when historical data is unavailable.
 
-### 2. Smart Meal Windows
+### Smart Meal Windows
 - Create public or private Meal Windows.
 - Join and leave active sessions.
 - Configure cuisine preferences and participation thresholds.
 - Track participant counts and session progress.
 - Validate duplicate participation and capacity.
 
-### 3. Estimated Delivery Savings
+### Estimated Delivery Savings
 - Compare estimated individual and coordinated delivery costs.
 - Account for participant count, distance, batch capacity, and cluster overlap.
 - Display estimated savings per student and total batch savings.
-- Show estimated rider trips saved.
+- Estimate rider trips reduced.
 
-*All savings and delivery costs are estimates in this prototype, not guaranteed Swiggy prices.*
+*All delivery costs and savings are prototype estimates, not guaranteed Swiggy prices.*
 
-### 4. Campus and Hostel Clusters
+### Campus and Hostel Clusters
 - Campus-specific food discovery.
 - Hostel and PG cluster selection.
 - Cluster-level participation signals.
 - Seeded Amrita Vishwa Vidyapeetham, Chennai demo environment.
 
-### 5. Restaurant Partner Dashboard
-- Demand forecast overview.
-- Actual-versus-forecast demand indicators.
+### Restaurant Partner Dashboard
+- Demand forecast overview and demand insights.
 - Restaurant preparation commitments.
-- Menu and demand-related insights.
+- Owner-gated menu management.
+- Restaurant-specific management access.
 
-### 6. Student Preferences
+### Student Preferences
 - Food and cuisine preferences.
 - Budget and dietary preferences.
-- Personalized food discovery.
-- Persistent preference management in the local demo.
+- Preference-based food discovery.
+- Persistent preference management.
 
-### 7. Demo Experience
-- Preloaded campus and restaurant data.
-- Seeded student profiles and historical order signals.
-- Ready-to-explore Meal Windows.
-- Demo database reset to restore the seeded state.
+### Authentication and Role-Based Access
+- Registration, login, and logout.
+- Password hashing using Node.js `crypto.scrypt` with per-user random salts.
+- Server-managed `HttpOnly`, `SameSite=Lax` session cookies.
+- Session tokens stored as SHA-256 hashes in the database.
+- Server-side role checks, campus scoping, and restaurant ownership checks.
 
+---
 
+## User Roles and Access
 
-## 🧠 Demand Intelligence Engine
+| Role | Main capabilities |
+|---|---|
+| **Student** | Explore demand, manage preferences, create Meal Windows, and join or leave sessions. |
+| **Restaurant Partner** | Manage their restaurant's menu and preparation commitments, and view relevant demand insights. |
+| **Campus Administrator** | Configure campus information, manage campus users and restaurants, and access permitted campus-wide controls. |
 
-CampusCrave currently uses a transparent, rule-based weighted scoring model.
+Access is enforced by the server. The application should not rely on frontend-only role checks for security.
 
-The prototype combines four demand factors:
+## Demo Mode and Manual Mode
+
+CampusCrave supports two separate operating modes.
+
+### Demo Mode
+
+The seeded demo environment includes:
+
+- Amrita Vishwa Vidyapeetham, Chennai (default).
+- IIT Madras.
+- SRM Chennai.
+- VIT Vellore.
+- Sample students, hostels, restaurants, Meal Windows, and historical order signals.
+
+The Demo Mode reset endpoint is restricted to an authenticated Demo Mode Campus Administrator. It is designed to reset demo data without deleting Manual Mode records.
+
+### Manual Mode
+
+Manual Mode allows a Campus Administrator to register and configure a campus with information such as:
+
+- Campus name and location.
+- Hostel or residential clusters.
+- Departments or campus groups.
+- Campus restaurants.
+
+Students and Restaurant Partners can register under an existing Manual Mode campus.
+
+**Manual Mode does not fabricate historical orders.** When historical order data is unavailable, the demand engine identifies that limitation and uses the available signals.
+
+---
+
+## Demand Intelligence Engine
+
+CampusCrave currently uses a transparent, rule-based weighted scoring model. It is **not a trained machine-learning model**.
 
 | Demand factor | Weight |
 |---|---:|
@@ -125,80 +141,83 @@ The prototype combines four demand factors:
 | Meal timing and campus context | 15% |
 | **Total** | **100%** |
 
-The weighted model is designed to make demand signals understandable rather than presenting an unexplained prediction.
+When historical order data is unavailable, the engine reports `historicalDataAvailable: false` and does not invent historical observations. The historical component contributes zero points in that situation.
 
-Each factor contributes to the overall demand score, and the interface exposes the factor breakdown for inspection.
+The factor breakdown is exposed so users can understand the signals contributing to the demand score.
 
-**Current implementation:** This is a rule-based demand intelligence engine, not a trained machine-learning model. The architecture is intended to support future integration of richer campus demand data and predictive models.
+## Delivery Cost Estimation
 
+The prototype delivery-cost estimator compares:
 
+- Estimated Individual Delivery Cost.
+- Estimated Coordinated Delivery Cost.
+- Estimated Savings per Student.
+- Estimated Total Batch Savings.
+- Estimated rider trips reduced.
 
-## 🏗️ System Architecture
+The estimates use prototype inputs such as participant count, distance, batch capacity, and cluster overlap. They are illustrative and are not live Swiggy delivery quotations.
 
-CampusCrave follows a Next.js application architecture with separate interface, API, state, and business-logic layers.
+---
+
+## System Architecture
+
+CampusCrave is built as a Next.js application with interface, API, state, and business-logic layers.
 
 ```text
 CampusCrave
-│
 ├── src/
 │   ├── app/
 │   │   ├── api/
+│   │   │   ├── auth/
+│   │   │   ├── campuses/
 │   │   │   ├── state/
 │   │   │   ├── windows/
 │   │   │   ├── preferences/
 │   │   │   ├── restaurant/
+│   │   │   ├── admin/
 │   │   │   └── reset/
-│   │   │
+│   │   ├── login/
+│   │   ├── register/
+│   │   ├── admin/
 │   │   ├── create-window/
 │   │   ├── join/
 │   │   ├── meal-window/
 │   │   ├── profile/
 │   │   └── restaurant/
-│   │
 │   ├── components/
-│   ├── data/
 │   ├── lib/
+│   │   ├── auth.ts
 │   │   ├── db.ts
+│   │   ├── scope.ts
 │   │   ├── seed-data.ts
 │   │   ├── demand-engine.ts
 │   │   ├── delivery-cost.ts
 │   │   └── swiggy-mcp.ts
-│   │
 │   ├── store/
 │   └── types/
-│
 ├── data/
+│   └── campuspulse-db.json
 ├── public/
-├── CAMPUSCrave_AUDIT.md
-├── CAMPUSCrave_DEMO_GUIDE.md
-├── package.json
-└── README.md
+├── README.md
+├── CHANGELOG.md
+└── package.json
 ```
 
-### Backend and API
+The database filename `data/campuspulse-db.json` is retained internally for compatibility; the user-facing product name is CampusCrave.
 
-The prototype includes API routes for:
+### Backend and data isolation
 
-| Endpoint | Purpose |
-|---|---|
-| `GET /api/state` | Retrieve application state |
-| `GET /api/windows` | Retrieve Meal Windows |
-| `POST /api/windows` | Create a Meal Window |
-| `POST /api/windows/[id]/join` | Join a Meal Window |
-| `POST /api/windows/[id]/leave` | Leave a Meal Window |
-| `/api/preferences` | Manage student preferences |
-| `/api/restaurant/prep` | Manage restaurant preparation commitments |
-| `/api/reset` | Reset the local demo database |
+The current prototype uses a local JSON persistence layer with a version 2 schema containing user and session collections. Authenticated API responses are scoped to the user's campus and mode. Restaurant management operations also check restaurant ownership.
 
-The local JSON persistence layer is used to support the prototype without requiring an external database service.
+This storage approach is intended for a local, single-instance prototype. It is not a production-ready shared database for multi-instance hosting.
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 | Technology | Usage |
 |---|---|
-| Next.js 16 | Application framework |
+| Next.js 16 | Application framework and API routes |
 | React 19 | User interface |
 | TypeScript | Type-safe development |
 | Tailwind CSS 4 | Styling |
@@ -206,30 +225,33 @@ The local JSON persistence layer is used to support the prototype without requir
 | Framer Motion | UI animations |
 | Radix UI | Accessible UI primitives |
 | Lucide React | Icons |
+| Node.js `crypto` | Password hashing and token hashing |
 | Local JSON persistence | Prototype data storage |
 
 ---
 
-## ⚙️ Getting Started
+## Getting Started
 
 ### Prerequisites
 
-Make sure you have installed:
-
-- Node.js (compatible with the installed Next.js version)
-- npm
-- Git
+Install Node.js compatible with the installed Next.js version, npm, and Git.
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Tanvee18/Swiggy-CampusCrave.git
+git clone https://github.com/Tanvee18/Swiggy-CampusPulse.git
 ```
 
 ### 2. Navigate to the project
 
 ```bash
-cd Swiggy-CampusCrave
+cd Swiggy-CampusPulse
+```
+
+If you already have the project locally:
+
+```powershell
+cd D:\swiggy\campus-pulse
 ```
 
 ### 3. Install dependencies
@@ -239,168 +261,153 @@ npm install
 ```
 
 ### 4. Start the development server
->>>>>>> 2e9cd05cb4bb05316e801270506e25177808071a
 
-## Tech Stack
-- **Next.js 16** (App Router, Turbopack) · **React 19** · **TypeScript**
-- **Tailwind CSS v4** · **Framer Motion** · **Radix UI** · **Lucide React**
-- **Zustand** (client state synced to server APIs)
-- **Persistent Store**: Local atomic JSON database (`data/campuspulse-db.json`)
-
-## Setup & Running Locally
-```powershell
-cd D:\swiggy\campus-pulse
-npm install
+```bash
 npm run dev
 ```
-Open **http://localhost:3000**.
 
-
-## Seeded Demo Accounts (Demo Mode — Amrita Chennai)
-All seeded demo accounts use password: `CampusDemo@123`
-
-| Role | Email | Capabilities |
-| --- | --- | --- |
-| **Student** | `student@amrita.demo` | Explore demand, create/join/leave windows, manage preferences |
-| **Restaurant Partner** | `partner@amrita.demo` | Owns *Biryani Bliss*; manage menu, commit batch prep, view forecasts |
-| **Campus Administrator** | `admin@amrita.demo` | Configure campus, add hostels/restaurants, view users, reset Demo Mode data |
-
-## Key API Endpoints
-- **Auth**: `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
-- **Public Onboarding**: `GET /api/campuses?mode=demo|manual`
-- **Protected State**: `GET /api/state` (strictly scoped to session user's campus & mode)
-- **Meal Windows**: `POST /api/windows`, `POST /api/windows/[id]/join`, `POST /api/windows/[id]/leave`
-- **Preferences**: `PATCH /api/preferences`
-- **Restaurant Partner**: `POST /api/restaurant/prep`, `PATCH /api/restaurant/manage`
-- **Campus Admin**: `PATCH /api/admin/campus`, `POST /api/admin/restaurants`, `GET /api/admin/users`
-- **Demo Reset (Demo Admin only)**: `POST /api/reset` (preserves all Manual Mode data)
-
-## Known Limitations
-- Local JSON file storage (`data/campuspulse-db.json`) is suited for single-instance demos, not multi-server cloud deployments.
-- Swiggy MCP and Google Maps APIs are **not live** in this environment; CampusCrave uses documented fallbacks and a clearly labelled simulated hostel cluster map.
-- Demand intelligence is a transparent **rule-based weighted model**, not a trained ML model.
-- Delivery fees and savings are **prototype estimates**, not live Swiggy quotations.
-=======
 ### 5. Open the application
 
-Visit:
-
-```text
-http://localhost:3000
-```
+Visit [http://localhost:3000](http://localhost:3000).
 
 ### Available commands
 
 ```bash
-npm run dev      # Start development server
-npm run build    # Create production build
-npm run start    # Start production server
-npm run lint     # Run ESLint
+npm run dev      # Start the development server
+npm run build    # Create a production build
+npm run start    # Start the production server
+npm run lint     # Run ESLint, if configured
 ```
 
 ---
 
-## 🎓 Demo Environment
+## Demo Accounts
 
-CampusCrave includes a seeded demo environment for exploring its functionality.
+The seeded Demo Mode accounts use the following password:
 
-**Included campus:** Amrita Vishwa Vidyapeetham, Chennai.
+`CampusDemo@123`
 
-The demo environment includes:
+| Role | Email | Capabilities |
+|---|---|---|
+| **Student** | `student@amrita.demo` | Explore demand, create/join/leave Meal Windows, manage preferences. |
+| **Restaurant Partner** | `partner@amrita.demo` | Owns *Biryani Bliss*; manage menu, commit batch preparation, view forecasts. |
+| **Campus Administrator** | `admin@amrita.demo` | Configure campus, add hostels/restaurants, view users, reset Demo Mode data. |
 
-- Gargi Bhawan
-- Kashyap Bhawan
-- PG – Vengal Gate
-- Seeded student profiles
-- Sample restaurants and menus
-- Preloaded Meal Windows
-- Historical order signals
-
-### Suggested demo walkthrough
-
-1. Open the CampusCrave dashboard.
-2. Explore the campus demand Crave and factor breakdown.
-3. Browse available Meal Windows.
-4. Join an existing Meal Window.
-5. Create a new Meal Window.
-6. Explore estimated delivery savings.
-7. Open the restaurant dashboard.
-8. Inspect preparation commitments.
-9. Visit the profile page to explore preferences and the demo reset option.
-
-For a more detailed walkthrough, see [`CAMPUSCrave_DEMO_GUIDE.md`](./CAMPUSCrave_DEMO_GUIDE.md).
+These are demonstration credentials. Do not reuse them as production credentials or expose seeded demo accounts as real user accounts in a public production deployment.
 
 ---
 
-## 🔌 Swiggy Ecosystem Integration
+## API Overview
 
-CampusCrave is designed around the possibility of integrating with the Swiggy ecosystem.
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/api/auth/register` | `POST` | Register an account. |
+| `/api/auth/login` | `POST` | Authenticate an account. |
+| `/api/auth/logout` | `POST` | End the current session. |
+| `/api/auth/me` | `GET` | Retrieve the authenticated user's session context. |
+| `/api/campuses` | `GET` | Retrieve campuses available for onboarding by mode. |
+| `/api/state` | `GET` | Retrieve state scoped to the authenticated user's campus and mode. |
+| `/api/windows` | `POST` | Create a Meal Window. |
+| `/api/windows/[id]/join` | `POST` | Join a Meal Window. |
+| `/api/windows/[id]/leave` | `POST` | Leave a Meal Window. |
+| `/api/preferences` | `PATCH` | Update student preferences. |
+| `/api/restaurant/prep` | `POST` | Submit restaurant preparation commitments. |
+| `/api/restaurant/manage` | `PATCH` | Manage permitted restaurant information and menu data. |
+| `/api/admin/campus` | `PATCH` | Update campus configuration. |
+| `/api/admin/restaurants` | `POST` | Add a restaurant under the administrator's campus. |
+| `/api/admin/users` | `GET` | View users in the administrator's campus. |
+| `/api/reset` | `POST` | Reset Demo Mode data for an authorized Demo Mode Campus Administrator. |
 
-The project includes a Swiggy MCP adapter placeholder to define an integration boundary.
-
-Potential future integration areas include:
-
-- Restaurant and menu discovery.
-- Restaurant availability and serviceability.
-- Order creation and fulfilment.
-- Delivery fee and delivery estimates.
-- Campus-level demand insights.
-
-**Integration status:** The current prototype uses seeded demo data and simulated fallback behaviour. It does not claim to make live Swiggy API calls or place real orders. Actual integration requires the relevant authorized MCP tools, API access, and credentials.
+Protected endpoints require the application's authenticated session. Server-side authorization and campus/mode scoping are required for protected operations.
 
 ---
 
-## 📊 Current Prototype Scope and Limitations
+## Testing and Verification
 
-CampusCrave is a functional prototype intended to demonstrate the product concept and its workflows.
+The reported implementation verification includes:
+
+- Production build completed successfully.
+- TypeScript checks passed during the production build.
+- 26 routes compiled in the reported build.
+
+The following checks were **not yet confirmed as completed** in the implementation report:
+
+- Interactive end-to-end testing of all three roles.
+- Manual Mode registration and campus setup scenarios.
+- Cross-campus access rejection.
+- Verification that Demo Mode reset preserves Manual Mode data.
+- A separate `npm run lint` run.
+
+Before public deployment, complete these tests and review the storage architecture, session behaviour, environment configuration, and production security.
+
+---
+
+## Swiggy Ecosystem Integration
+
+CampusCrave includes a Swiggy MCP adapter boundary in `src/lib/swiggy-mcp.ts`.
+
+Potential future integration areas include restaurant and menu discovery, availability and serviceability, order creation and fulfilment, delivery estimates, and campus-level demand insights.
+
+**Integration status:** The current adapter uses an offline fallback. No live Swiggy MCP endpoint, credentials, or verified live tool connection is configured. The prototype does not place real Swiggy orders or make verified live Swiggy API calls.
+
+Actual integration requires authorized MCP tools or API access and the relevant credentials.
+
+---
+
+## Current Limitations
 
 | Component | Current status |
 |---|---|
-| Meal Window creation and participation | Implemented |
-| Student preference management | Implemented |
-| Demand scoring | Rule-based |
-| Delivery cost comparison | Estimated |
-| Restaurant dashboard | Demo implementation |
-| Campus and hostel clusters | Seeded demo data |
-| Map experience | Simulated |
-| Data persistence | Local JSON |
-| Swiggy MCP integration | Adapter placeholder |
+| Meal Window creation and participation | Implemented in prototype |
+| Student preference management | Implemented in prototype |
+| Authentication and role authorization | Implemented; requires full end-to-end security testing |
+| Demo and Manual modes | Implemented; requires scenario testing |
+| Campus and restaurant scoping | Implemented; requires cross-tenant testing |
+| Demand scoring | Transparent rule-based model |
+| Delivery cost comparison | Estimated prototype values |
+| Restaurant dashboard | Prototype implementation |
+| Hostel map | Simulated; no live map service |
+| Data persistence | Local JSON; single-instance prototype only |
+| Swiggy MCP integration | Offline adapter placeholder |
 | Live order placement | Not implemented |
 | Trained ML prediction | Not implemented |
 
-### Important technical considerations
+### Production deployment considerations
 
-- The local JSON database is intended for local demonstrations, not concurrent production workloads.
-- Seeded historical orders and student profiles are demo inputs.
-- Delivery estimates are illustrative and are not live Swiggy quotations.
-- The map experience does not use live map or location services.
-- Production deployment would require secure authentication, a production database, access controls, monitoring, and authorized platform integrations.
+Before deploying for real users:
+
+- Replace local JSON persistence with a production database that supports durable storage and concurrent access.
+- Ensure sessions work reliably across multiple application instances.
+- Configure production secrets and secure cookie settings.
+- Review seeded demo accounts and restrict demo reset functionality.
+- Complete authentication, authorization, and cross-campus isolation tests.
+- Configure monitoring, backups, and operational safeguards.
+- Obtain authorized Swiggy integration access before claiming live platform connectivity.
 
 ---
 
-## 🚀 Future Scope
-
-Potential improvements include:
+## Future Scope
 
 - Machine-learning-based campus demand forecasting.
 - Live restaurant availability and menu integration.
 - Authorized Swiggy MCP integration.
 - Real-time campus cluster and fulfilment coordination.
-- Production-grade database and authentication.
-- Dynamic delivery estimates using live platform data.
+- Production-grade database and session infrastructure.
+- Dynamic delivery estimates using authorized live platform data.
 - Pilot deployment across multiple college campuses.
 - Demand forecasting and preparation analytics for restaurant partners.
 
 ---
 
-## 📁 Project Documentation
+## Project Documentation
 
-- [`CAMPUSCrave_DEMO_GUIDE.md`](./CAMPUSCrave_DEMO_GUIDE.md) – Demo walkthrough and evaluator guidance.
-- [`CAMPUSCrave_AUDIT.md`](./CAMPUSCrave_AUDIT.md) – Technical audit, implementation details, and known limitations.
+- [`CHANGELOG.md`](./CHANGELOG.md) — implementation changes.
+- [`CAMPUSCrave_DEMO_GUIDE.md`](./CAMPUSCrave_DEMO_GUIDE.md) — demo walkthrough and evaluator guidance.
+- [`CAMPUSCrave_AUDIT.md`](./CAMPUSCrave_AUDIT.md) — technical audit, implementation details, and known limitations.
 
 ---
 
-## 🎯 Project Context
+## Project Context
 
 CampusCrave is developed as a prototype concept for **Swiggy Food for Thought 2.0**, exploring what Swiggy could build next for India's college students.
 
@@ -409,4 +416,3 @@ The central proposition is to move beyond isolated food orders and explore a coo
 ---
 
 *CampusCrave — Don't just order food. Shape the demand.*
-
