@@ -1,11 +1,11 @@
-# CampusPulse 🍱
+# CampusCrave 🍱
 ### Predict Campus Food Demand. Coordinate Orders. Make Campus Dining Smarter.
 
-**CampusPulse** is an AI-powered campus food demand intelligence and coordinated ordering prototype designed to improve how college students discover, organize, and access food.
+**CampusCrave** is an AI-powered campus food demand intelligence and coordinated ordering prototype designed to improve how college students discover, organize, and access food.
 
-Instead of treating every student order as an isolated transaction, CampusPulse introduces **Meal Windows** — coordinated ordering sessions that bring students with similar food preferences and delivery needs together.
+Instead of treating every student order as an isolated transaction, CampusCrave introduces **Meal Windows** — coordinated ordering sessions that bring students with similar food preferences and delivery needs together.
 
-By combining campus-level demand signals, student preferences, participation trends, and restaurant preparation capacity, CampusPulse demonstrates how food demand can be organized more intelligently.
+By combining campus-level demand signals, student preferences, participation trends, and restaurant preparation capacity, CampusCrave demonstrates how food demand can be organized more intelligently.
 
 > **Core idea:** Don't just deliver food. Predict and coordinate the demand for food.
 
@@ -20,11 +20,11 @@ College students often face a set of food-ordering challenges:
 - Restaurants may have limited visibility into upcoming campus demand.
 - Individual ordering patterns can make it harder to coordinate preparation and fulfilment efficiently.
 
-Traditional food-ordering platforms primarily respond to orders as they arrive. CampusPulse explores a complementary approach: **understanding and coordinating demand before orders become fragmented individual transactions.**
+Traditional food-ordering platforms primarily respond to orders as they arrive. CampusCrave explores a complementary approach: **understanding and coordinating demand before orders become fragmented individual transactions.**
 
-## 💡 Our Solution: CampusPulse
+## 💡 Our Solution: CampusCrave
 
-CampusPulse introduces a campus-focused demand intelligence layer with a collective ordering concept called **Meal Windows**.
+CampusCrave introduces a campus-focused demand intelligence layer with a collective ordering concept called **Meal Windows**.
 
 A Meal Window allows students to join a shared ordering session based on food preferences, campus location, budget, and participation thresholds.
 
@@ -92,7 +92,7 @@ The platform estimates how coordinated participation could improve delivery econ
 
 ## 🧠 Demand Intelligence Engine
 
-CampusPulse currently uses a transparent, rule-based weighted scoring model.
+CampusCrave currently uses a transparent, rule-based weighted scoring model.
 
 The prototype combines four demand factors:
 
@@ -114,10 +114,10 @@ Each factor contributes to the overall demand score, and the interface exposes t
 
 ## 🏗️ System Architecture
 
-CampusPulse follows a Next.js application architecture with separate interface, API, state, and business-logic layers.
+CampusCrave follows a Next.js application architecture with separate interface, API, state, and business-logic layers.
 
 ```text
-CampusPulse
+CampusCrave
 │
 ├── src/
 │   ├── app/
@@ -148,8 +148,8 @@ CampusPulse
 │
 ├── data/
 ├── public/
-├── CAMPUSPULSE_AUDIT.md
-├── CAMPUSPULSE_DEMO_GUIDE.md
+├── CAMPUSCrave_AUDIT.md
+├── CAMPUSCrave_DEMO_GUIDE.md
 ├── package.json
 └── README.md
 ```
@@ -202,13 +202,13 @@ Make sure you have installed:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Tanvee18/Swiggy-CampusPulse.git
+git clone https://github.com/Tanvee18/Swiggy-CampusCrave.git
 ```
 
 ### 2. Navigate to the project
 
 ```bash
-cd Swiggy-CampusPulse
+cd Swiggy-CampusCrave
 ```
 
 ### 3. Install dependencies
@@ -244,7 +244,7 @@ npm run lint     # Run ESLint
 
 ## 🎓 Demo Environment
 
-CampusPulse includes a seeded demo environment for exploring its functionality.
+CampusCrave includes a seeded demo environment for exploring its functionality.
 
 **Included campus:** Amrita Vishwa Vidyapeetham, Chennai.
 
@@ -260,8 +260,8 @@ The demo environment includes:
 
 ### Suggested demo walkthrough
 
-1. Open the CampusPulse dashboard.
-2. Explore the campus demand pulse and factor breakdown.
+1. Open the CampusCrave dashboard.
+2. Explore the campus demand Crave and factor breakdown.
 3. Browse available Meal Windows.
 4. Join an existing Meal Window.
 5. Create a new Meal Window.
@@ -270,13 +270,13 @@ The demo environment includes:
 8. Inspect preparation commitments.
 9. Visit the profile page to explore preferences and the demo reset option.
 
-For a more detailed walkthrough, see [`CAMPUSPULSE_DEMO_GUIDE.md`](./CAMPUSPULSE_DEMO_GUIDE.md).
+For a more detailed walkthrough, see [`CAMPUSCrave_DEMO_GUIDE.md`](./CAMPUSCrave_DEMO_GUIDE.md).
 
 ---
 
 ## 🔌 Swiggy Ecosystem Integration
 
-CampusPulse is designed around the possibility of integrating with the Swiggy ecosystem.
+CampusCrave is designed around the possibility of integrating with the Swiggy ecosystem.
 
 The project includes a Swiggy MCP adapter placeholder to define an integration boundary.
 
@@ -294,7 +294,7 @@ Potential future integration areas include:
 
 ## 📊 Current Prototype Scope and Limitations
 
-CampusPulse is a functional prototype intended to demonstrate the product concept and its workflows.
+CampusCrave is a functional prototype intended to demonstrate the product concept and its workflows.
 
 | Component | Current status |
 |---|---|
@@ -337,17 +337,17 @@ Potential improvements include:
 
 ## 📁 Project Documentation
 
-- [`CAMPUSPULSE_DEMO_GUIDE.md`](./CAMPUSPULSE_DEMO_GUIDE.md) – Demo walkthrough and evaluator guidance.
-- [`CAMPUSPULSE_AUDIT.md`](./CAMPUSPULSE_AUDIT.md) – Technical audit, implementation details, and known limitations.
+- [`CAMPUSCrave_DEMO_GUIDE.md`](./CAMPUSCrave_DEMO_GUIDE.md) – Demo walkthrough and evaluator guidance.
+- [`CAMPUSCrave_AUDIT.md`](./CAMPUSCrave_AUDIT.md) – Technical audit, implementation details, and known limitations.
 
 ---
 
 ## 🎯 Project Context
 
-CampusPulse is developed as a prototype concept for **Swiggy Food for Thought 2.0**, exploring what Swiggy could build next for India's college students.
+CampusCrave is developed as a prototype concept for **Swiggy Food for Thought 2.0**, exploring what Swiggy could build next for India's college students.
 
 The central proposition is to move beyond isolated food orders and explore a coordinated, demand-aware campus food experience that can create value for students, restaurants, and the fulfilment ecosystem.
 
 ---
 
-*CampusPulse — Don't just order food. Shape the demand.*
+*CampusCrave — Don't just order food. Shape the demand.*
