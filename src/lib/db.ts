@@ -1,5 +1,7 @@
+
 import { promises as fs } from 'fs';
 import path from 'path';
+import { Pool } from 'pg';
 import type { CampusPulseDatabase } from '@/types';
 import {
   createSeedDatabase,
@@ -15,15 +17,43 @@ import {
 const DB_DIR = path.join(process.cwd(), 'data');
 const DB_PATH = path.join(DB_DIR, 'campuspulse-db.json');
 
-/**
- * Persistent JSON database store for the local Next.js prototype.
- * Preserves existing file path (`data/campuspulse-db.json`) and upgrades v1 -> v2 cleanly.
- */
-async function ensureDbExists(): Promise<CampusPulseDatabase> {
+let pool: Pool | null = null;
+
+function getPool(): Pool {
+  if (!process.env.DATABASE_URL) {
+    throw new Error('DATABASE_URL is not configured.');
+  }
+
+  if (!pool) {
+    pool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+      ssl: { rejectUnauthorized: false },
+      max: 1,
+    });
+  }
+
+  return pool;
+}
+
+export function isProductionServerlessWithoutDb(): boolean {
+  return process.env.VERCEL === '1' && !process.env.DATABASE_URL;
+}
+
+function assertWritableBackend(): void {
+  if (isProductionServerlessWithoutDb()) {
+    throw new Error(
+      'STORAGE_BACKEND_MISSING: Configure DATABASE_URL in Vercel.'
+    );
+  }
+}
+
+async function readLocalDb(): Promise<CampusPulseDatabase> {
   await fs.mkdir(DB_DIR, { recursive: true });
+
   try {
     const raw = await fs.readFile(DB_PATH, 'utf-8');
     const parsed = JSON.parse(raw) as CampusPulseDatabase;
+
     if (
       parsed &&
       parsed.version === 2 &&
@@ -34,28 +64,90 @@ async function ensureDbExists(): Promise<CampusPulseDatabase> {
       return parsed;
     }
   } catch {
-    // Missing or older v1 schema — re-seed cleanly
+    // Seed database if the local file is missing or invalid.
   }
+
   const seeded = createSeedDatabase();
-  await writeDb(seeded);
+  await writeLocalDb(seeded);
   return seeded;
 }
 
-export async function readDb(): Promise<CampusPulseDatabase> {
-  return ensureDbExists();
-}
-
-export async function writeDb(db: CampusPulseDatabase): Promise<void> {
+async function writeLocalDb(db: CampusPulseDatabase): Promise<void> {
   await fs.mkdir(DB_DIR, { recursive: true });
   const tempPath = `${DB_PATH}.tmp`;
+
   await fs.writeFile(tempPath, JSON.stringify(db, null, 2), 'utf-8');
   await fs.rename(tempPath, DB_PATH);
 }
 
+async function readNeonDb(): Promise<CampusPulseDatabase> {
+  const client = getPool();
+
+  const result = await client.query(
+    'SELECT data FROM campuscrave_state WHERE id = 1'
+  );
+
+  if (result.rows.length > 0) {
+    return result.rows[0].data as CampusPulseDatabase;
+  }
+
+  const seeded = createSeedDatabase();
+
+  await client.query(
+    `INSERT INTO campuscrave_state (id, data, updated_at)
+     VALUES (1, $1::jsonb, NOW())
+     ON CONFLICT (id) DO NOTHING`,
+    [JSON.stringify(seeded)]
+  );
+
+  // Read again in case another request initialized the row first.
+  const finalResult = await client.query(
+    'SELECT data FROM campuscrave_state WHERE id = 1'
+  );
+
+  if (finalResult.rows.length === 0) {
+    throw new Error('Could not initialize the Neon database.');
+  }
+
+  return finalResult.rows[0].data as CampusPulseDatabase;
+}
+
+async function writeNeonDb(db: CampusPulseDatabase): Promise<void> {
+  const client = getPool();
+
+  await client.query(
+    `INSERT INTO campuscrave_state (id, data, updated_at)
+     VALUES (1, $1::jsonb, NOW())
+     ON CONFLICT (id)
+     DO UPDATE SET data = EXCLUDED.data, updated_at = NOW()`,
+    [JSON.stringify(db)]
+  );
+}
+
+export async function readDb(): Promise<CampusPulseDatabase> {
+  assertWritableBackend();
+
+  if (process.env.DATABASE_URL) {
+    return readNeonDb();
+  }
+
+  return readLocalDb();
+}
+
+export async function writeDb(db: CampusPulseDatabase): Promise<void> {
+  assertWritableBackend();
+
+  if (process.env.DATABASE_URL) {
+    await writeNeonDb(db);
+    return;
+  }
+
+  await writeLocalDb(db);
+}
+
 /**
- * Resets ONLY `mode === 'demo'` records back to the seeded baseline.
- * Manual-mode campuses, users, sessions, restaurants, menus, windows, and prep
- * commitments are NEVER modified or deleted.
+ * Resets ONLY demo-mode records.
+ * Manual-mode records are preserved.
  */
 export async function resetDemoDataOnly(): Promise<CampusPulseDatabase> {
   const current = await readDb();
@@ -70,10 +162,12 @@ export async function resetDemoDataOnly(): Promise<CampusPulseDatabase> {
   const manualOrders = current.historicalOrders.filter((o) => o.mode === 'manual');
   const manualPrep = current.prepCommitments.filter((p) => p.mode === 'manual');
 
-  // Preserve active sessions for manual users and current demo admins so the caller isn't needlessly broken
   const demoUsers = createSeedDemoUsers();
+
   const keptSessions = current.sessions.filter(
-    (s) => manualUserIds.has(s.userId) || demoUsers.some((du) => du.id === s.userId)
+    (s) =>
+      manualUserIds.has(s.userId) ||
+      demoUsers.some((du) => du.id === s.userId)
   );
 
   const nextDb: CampusPulseDatabase = {
